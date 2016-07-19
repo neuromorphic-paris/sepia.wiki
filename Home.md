@@ -16,3 +16,13 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[sepia::CircularFifo]]
 - [[sepia::Camera]]
 - [[Parameters]]
+
+The following pages contain the Opal Kelly Atis Sepia documentation, meant for advanced users looking for specific information:
+
+- [[opalKellyAtisSepia::Compress]]
+- [[opalKellyAtisSepia::Expand]]
+- [[opalKellyAtisSepia::Log]]
+- [[opalKellyAtisSepia::LogObservable]]
+- [[opalKellyAtisSepia::Camera]]
+
+
