@@ -119,7 +119,7 @@ The following exceptions can be given as `std::exception_ptr` to the function `h
 
 ## Log exceptions
 
-The following exceptions can be thrown by log when calling its function `start`:
+The following exceptions can be thrown by `Log` when calling its function `start`:
   - `UnwritableFile` (inherits `std::runtime_error`): the given file cannot be written.
   - `std::runtime_error`: the log was active when `start` was called.
 
@@ -128,5 +128,5 @@ The following exceptions can be thrown by log when calling its function `stop`:
 
 ## Parameter exceptions
 
-The following exceptions can be thrown by Parameter::load(const Parameter&):
+The following exceptions can be thrown by `Parameter::load(const Parameter&)`:
   - `std::logic_error`: the given parameter subset is not valid.
