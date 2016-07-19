@@ -68,3 +68,24 @@ namespace sepia {
 
     };
 }
+
+`sepia::ObjectParameter` inherits `sepia::Parameter`, and exposes `begin` and `end` methods for range-based for loops. `sepia::ObjectParameter`'s constructor can be given any pair number of arguments, alternating keys and unique pointers to `Parameter` objects. 
+
+```cpp
+namespace sepia {
+    class ObjectParameter : public Parameter {
+        public:
+            ObjectParameter();
+            // the actual definition of the variadic constructor is omitted here.
+        
+            /// begin returns an iterator to the beginning of the contained parameters map.
+            virtual std::unordered_map<std::string, std::unique_ptr<Parameter>>::const_iterator begin() const;
+
+            /// end returns an iterator to the end of the contained parameters map.
+            virtual std::unordered_map<std::string, std::unique_ptr<Parameter>>::const_iterator end() const;
+}
+
+```
+
+
+
