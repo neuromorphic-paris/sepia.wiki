@@ -2,4 +2,4 @@
 
 Since the Sepia library is c++11 compatible, it implements its own `make_unique`.
 
-[This page](http://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique) gives details on `std::make_unique`. Sepia's `make_unique` is identical, but is contain in the namespace `sepia` instead of `std`.
+[This page](http://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique) gives details on `std::make_unique`. Sepia's `make_unique` is identical, but lies in the namespace `sepia` instead of `std`.
