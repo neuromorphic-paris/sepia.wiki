@@ -205,7 +205,46 @@ namespace sepia {
 
 - `value` is the default value.
 
-
 ## sepia::EnumParameter
 
+`sepia::EnumParameter` checks wether a JSON string is within a set of values.
+
+```cpp
+namespace sepia {
+    class EnumParameter : public StringParameter {
+        public:
+            EnumParameter(std::string value, std::unordered_set<std::string> availableValues);
+    };
+}
+```
+
+- `value` is the default value.
+- `availableValue` is a set of acceptable values. `load` will throw if the given value is not in this set. The default value is checked as well.
+
 ## sepia::UnvalidatedParameter
+
+`sepia::UnvalidatedParameter` holds either a string or a unique pointer to a `Parameter`. The string is read from a file.
+
+```cpp
+namespace sepia {
+    class UnvalidatedParameter {
+        public:
+            UnvalidatedParameter(std::string jsonFilename);
+            UnvalidatedParameter(std::unique_ptr<Parameter> parameter);
+
+            /// isString returns true if the object was constructed as a string.
+            virtual bool isString() const;
+
+            /// jsonData returns the json data inside the given filename.
+            /// An error is thrown if the object was constructed with a parameter.
+            virtual const std::string& jsonData() const;
+
+            /// parameter returns the provided parameter.
+            /// An error is thrown if the object was consrtructed with a string.
+            virtual const Parameter& parameter() const;
+    };
+}
+```
+
+- `jsonFilename` is the path of the JSON file to be read.
+- `parameter` is the parameter subset to be held.
