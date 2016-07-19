@@ -8,3 +8,63 @@ Sepia provides several classes to parse and validate JSON parameter files. These
     - `sepia::CharParameter`: represents a JSON number in the range `[0, 255]`
   - `sepia::StringParameter`: represents a JSON string, inherited by:
     - `sepia::EnumParameter`: represents a JSON string with discrete valid values
+
+`sepia::Parameter` is defined as follows:
+
+```cpp
+namespace sepia {
+    class Parameter {
+        public:
+            Parameter() = default;
+
+            /// getListParameter is used to retrieve a list parameter.
+            /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
+            /// An error is raised at runtime if the parameter is not a list.
+            virtual const ListParameter& getListParameter(const std::vector<std::string>& keys);
+
+            /// getBoolean is used to retrieve a boolean parameter.
+            /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
+            /// An error is raised at runtime if the parameter is not a boolean.
+            virtual bool getBoolean(const std::vector<std::string>& keys);
+
+            /// getNumber is used to retrieve a numeric parameter.
+            /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
+            /// An error is raised at runtime if the parameter is not a number.
+            virtual double getNumber(const std::vector<std::string>& keys);
+
+            /// getString is used to retrieve a string parameter.
+            /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
+            /// An error is raised at runtime if the parameter is not a string.
+            virtual std::string getString(const std::vector<std::string>& keys);
+
+            /// load sets the parameter value from a string which contains JSON data.
+            /// The given data is validated in the process.
+            virtual void load(const std::string& jsonData);
+
+            /// getListParameter is called by a parent parameter when accessing a list value.
+            virtual const ListParameter& getListParameter(
+                const std::vector<std::string>::const_iterator,
+                const std::vector<std::string>::const_iterator
+            );
+
+            /// getBoolean is called by a parent parameter when accessing a boolean value.
+            virtual bool getBoolean(const std::vector<std::string>::const_iterator, const std::vector<std::string>::const_iterator);
+
+            /// getNumber is called by a parent parameter when accessing a numeric value.
+            virtual double getNumber(const std::vector<std::string>::const_iterator, const std::vector<std::string>::const_iterator) const;
+
+            /// getString is called by a parent parameter when accessing a string value.
+            virtual std::string getString(const std::vector<std::string>::const_iterator, const std::vector<std::string>::const_iterator) const;
+
+            /// clone generates a copy of the parameter.
+            virtual std::unique_ptr<Parameter> clone() const = 0;
+
+            /// load is called by a parent parameter when loading JSON data.
+            virtual std::string::const_iterator load(std::string::const_iterator begin, std::string::const_iterator fileEnd, uint32_t& line) = 0;
+
+            /// load sets the parameter value from an other parameter.
+            /// The other parameter must a subset of this parameter, and is validated in the process.
+            virtual void load(const Parameter& parameter) = 0;
+
+    };
+}
