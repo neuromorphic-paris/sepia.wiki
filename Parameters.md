@@ -9,7 +9,7 @@ Sepia provides several classes to parse and validate JSON parameter files. These
   - [sepia::StringParameter](#sepiastringparameter) represents a JSON string, inherited by:
     - [sepia::EnumParameter](#sepiaenumparameter) represents a JSON string with discrete valid values
 
-[sepia::UnvalidatedParameter](sepiaunvalidatedparameter) is a union-like class to represent either a JSON string to be validated or a parameter subset to be validated.
+[sepia::UnvalidatedParameter](#sepiaunvalidatedparameter) is a union-like class to represent either a JSON string to be validated or a parameter subset to be validated.
 
 ## sepia::Parameter
 
