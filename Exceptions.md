@@ -80,3 +80,4 @@ namespace sepia {
 }
 ```
 
+[[Handle exceptions]] details when, why and how these exceptions are thrown.
