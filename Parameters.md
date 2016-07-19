@@ -20,22 +20,22 @@ namespace sepia {
             /// getListParameter is used to retrieve a list parameter.
             /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
             /// An error is raised at runtime if the parameter is not a list.
-            virtual const ListParameter& getListParameter(const std::vector<std::string>& keys);
+            virtual const ListParameter& getListParameter(const std::vector<std::string>& keys) const;
 
             /// getBoolean is used to retrieve a boolean parameter.
             /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
             /// An error is raised at runtime if the parameter is not a boolean.
-            virtual bool getBoolean(const std::vector<std::string>& keys);
+            virtual bool getBoolean(const std::vector<std::string>& keys) const;
 
             /// getNumber is used to retrieve a numeric parameter.
             /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
             /// An error is raised at runtime if the parameter is not a number.
-            virtual double getNumber(const std::vector<std::string>& keys);
+            virtual double getNumber(const std::vector<std::string>& keys) const;
 
             /// getString is used to retrieve a string parameter.
             /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
             /// An error is raised at runtime if the parameter is not a string.
-            virtual std::string getString(const std::vector<std::string>& keys);
+            virtual std::string getString(const std::vector<std::string>& keys) const;
 
             /// load sets the parameter value from a string which contains JSON data.
             /// The given data is validated in the process.
