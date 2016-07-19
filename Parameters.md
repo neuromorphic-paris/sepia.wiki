@@ -9,6 +9,8 @@ Sepia provides several classes to parse and validate JSON parameter files. These
   - [sepia::StringParameter](#sepiastringparameter) represents a JSON string, inherited by:
     - [sepia::EnumParameter](#sepiaenumparameter) represents a JSON string with discrete valid values
 
+[sepia::UnvalidatedParameter](sepiaunvalidatedparameter) is a union-like class to represent either a JSON string to be validated or a parameter subset to be validated.
+
 ## sepia::Parameter
 
 `sepia::Parameter` is defined as follows:
@@ -140,3 +142,70 @@ auto parameter = sepia::make_unique<sepia::ListParameter>(
 ```
 
 ## sepia::BooleanParameter
+
+`sepia::BooleanParameter` is a boolean parameter with a default value.
+
+```cpp
+namespace sepia {
+    class BooleanParameter : public Parameter {
+        public:
+            BooleanParameter(bool value);
+    };
+}
+```
+
+- `value` is the default value.
+
+
+## sepia::NumberParameter
+
+`sepia::NumberParameter` represents a number parameter with a minimum and maximum value.
+
+```cpp
+namespace sepia {
+    class NumberParameter : public Parameter {
+        public:
+            NumberParameter(double value, double minimum, double maximum, bool isInteger);
+    };
+}
+```
+
+- `value` is the default value.
+- `minimum` is the smallest valid value. `load` will throw if a smaller value is given. The default value is checked as well.
+- `maximum` is larger than the largest valid value. `load` will throw if a larger or equal value is given. The default value is checked as well.
+- `isInteger` determines wether the value must be an integer.
+
+## sepia::CharParameter
+
+`sepia::CharParameter` is a specialised `sepia::NumberParameter` with `0` as `minimum`, `256` as `maximum` and `true` as `isInteger`.
+
+```cpp
+namespace sepia {
+    class CharParameter : public NumberParameter {
+        public:
+            CharParameter(double value);
+    };
+}
+```
+
+- `value` is the default value.
+
+## sepia::StringParameter
+
+`sepia::StringParameter` validates a JSON string.
+
+```cpp
+namespace sepia {
+    class StringParameter : public Parameter {
+        public:
+            StringParameter(std::string value);
+    };
+}
+```
+
+- `value` is the default value.
+
+
+## sepia::EnumParameter
+
+## sepia::UnvalidatedParameter
