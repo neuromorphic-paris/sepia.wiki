@@ -80,7 +80,6 @@ namespace sepia {
 namespace sepia {
     class ObjectParameter : public Parameter {
         public:
-            ObjectParameter();
             // the actual definition of the variadic constructor is omitted here.
         
             /// begin returns an iterator to the beginning of the contained parameters map.
@@ -114,26 +113,30 @@ This would validate JSON files with a structure such as:
 
 ```cpp
 namespace sepia {
-    
+    class ListParameter : public Parameter {
+        public:  
+            // the actual definition of the variadic constructor is omitted here.
 
+            /// size returns the list number of elements
+            virtual std::size_t size() const;
+
+            /// begin returns an iterator to the beginning of the contained parameters vector.
+            virtual std::vector<std::unique_ptr<Parameter>>::const_iterator begin() const;
+
+            /// end returns an iterator to the end of the contained parameters vector.
+            virtual std::vector<std::unique_ptr<Parameter>>::const_iterator end() const;
+    };
 }
 ```
 
-The following is valid and generates a `Parameter` that acts as a JSON validator:
+The following is valid and generates a `Parameter` that acts as a JSON validator for a list of chars, and which default to a list with two elements (`200` and `201`):
 
 ```cpp
-auto parameter = sepia::make_unique<sepia::ObjectParameter>(
-    "name", sepia::make_unique<sepia::StringParameter>(""),
-    "value", sepia::make_unique<sepia::CharParameter>(200)
+auto parameter = sepia::make_unique<sepia::ListParameter>(
+   sepia::make_unique<sepia::CharParameter>(200),
+   sepia::make_unique<sepia::CharParameter>(201), 
+   sepia::make_unique<sepia::CharParameter>(202)
 );
-```
-
-This would validate JSON files with a structure such as:
-```json
-{
-    "name": "impressiveBias",
-    "value": 250
-}
 ```
 
 ## sepia::BooleanParameter
