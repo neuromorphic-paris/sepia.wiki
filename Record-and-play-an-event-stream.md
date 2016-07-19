@@ -1,0 +1,65 @@
+## Table of contents
+
+1. [File format](#file-foramt)
+2. [Record an event stream](#record-an-event-stream)
+3. [Play an event stream](#play-an-event-stream)
+
+---
+
+## File format
+
+Sepia works with Opal Kelly Atis files (extension *.oka*). They are binary files with the following content:
+  - The thirteen first bytes are `0x6f`, `0x70`, `0x61`, `0x6c`, `0x4b`, `0x65`, `0x6c`, `0x6c`, `0x79`, `0x41`, `0x74`, `0x69`, `0x73` (`opalkellyatis` in ASCII).
+  - Every following group of 4 bytes represents an event. Special events increment the timestamp offset. See `opalKellyAtisSepia::Expand` for the conversion function from these bytes to event objects.
+
+## Record an event stream
+
+To record an event stream, you need to create a `opalKellyAtisSepia::Log`, and use it as an event handler. Pass a reference to the `opalKellyAtisSepia::Log` to your handlers cascade to be able to start and top it. As an example:
+
+```cpp
+opalKellyAtisSepia::Log log; // create a log handler
+auto& logReference = log; // create a reference to the log object
+
+auto camera = opalKellyAtisSepia::make_camera(
+    make_f(
+        make_g(
+            logReference
+        )
+    ),
+    handleException()
+)
+
+// everything below can be safely called from an other thread
+log.start("/Users/Bob/Desktop/recording.oka"); // start logging to the file /Users/Bob/Desktop/recording.oka
+                                               // a path relative to the executable can be used as well
+log.stop(); // stop logging
+log.start("/Users/Bob/Desktop/recording-2.oka"); // restart logging
+                                                 // logging to /Users/Bob/Desktop/recording.oka would erase 
+                                                 // the existing file
+```
+
+If you do not call `log.stop()`, it will be called for you when the program ends. However, using *Control-C* may result in event loss.
+
+## Play an event stream
+
+The component to play an event stream behaves like a camera. `opalKellyAtisSepia::make_logObservable` has the following signature:
+
+```cpp
+std::unique_ptr<sepia::Observable> opalKellyAtisSepia::make_logObservable(
+    HandleEvent handleEvent,
+    HandleException handleException,
+    std::string filename,
+    bool slowDownToRealTime,
+    MustRestart mustRestart = []() -> bool {
+        return false;
+    },
+    opalKellyAtisSepia::Expand expand = opalKellyAtisSepia::Expand()
+);
+```
+
+- `handleEvent` is any object for which the expression `handleEvent(sepia::Event event)` is correct.
+- `handleException` is any object for which the expression `handleException(std::exception_ptr exception)` is correct.
+- `filename` is the target *.oka* file path.
+- `slowDownToRealTime` determines wether an internal clock should be used to read the file at real time. If it is `false`, the events are read as fast as possible.
+- `mustRestart` is any object for which the expression `mustRestart()` is correct and returns a boolean. If `true` is returned, the player will loop to the beginning when the end of the file is reached.
+- `expand` is used to turn read bytes arrays into event objects. `opalKellyAtisSepia::Expand` takes the initial timestamp (defaults to zero) as parameter. The timestamp is reset to that initial value if and when the player loops.
