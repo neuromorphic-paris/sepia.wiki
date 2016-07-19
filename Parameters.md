@@ -9,6 +9,8 @@ Sepia provides several classes to parse and validate JSON parameter files. These
   - `sepia::StringParameter`: represents a JSON string, inherited by:
     - `sepia::EnumParameter`: represents a JSON string with discrete valid values
 
+---
+
 `sepia::Parameter` is defined as follows:
 
 ```cpp
@@ -70,7 +72,9 @@ namespace sepia {
 }
 ```
 
-`sepia::ObjectParameter` inherits `sepia::Parameter`, and exposes `begin` and `end` methods for range-based for loops. `sepia::ObjectParameter`'s constructor can be given any pair number of arguments, alternating keys and unique pointers to `Parameter` objects. 
+---
+
+`sepia::ObjectParameter` inherits `sepia::Parameter`, and exposes `begin` and `end` methods for range-based for loops. `sepia::ObjectParameter`'s constructor can be given any even number of arguments, and each pair of arguments must be a key and a unique pointer to a `Parameter` object. 
 
 ```cpp
 namespace sepia {
@@ -104,6 +108,32 @@ This would validate JSON files with a structure such as:
 }
 ```
 
+---
 
+`sepia::ListParameter` inherits `sepia::Parameter`, and exposes `size`, `begin` and `end` methods for element counting and range-based for loops. `sepia::ListParameter`'s constructor must be given at least one argument, and each argument must be a unique pointer to a `Parameter` object. The last argument is used as a template to parse and validate the elements from a JSON list. The previous arguments are default values.
+
+```cpp
+namespace sepia {
+    
+
+}
+```
+
+The following is valid and generates a `Parameter` that acts as a JSON validator:
+
+```cpp
+auto parameter = sepia::make_unique<sepia::ObjectParameter>(
+    "name", sepia::make_unique<sepia::StringParameter>(""),
+    "value", sepia::make_unique<sepia::CharParameter>(200)
+);
+```
+
+This would validate JSON files with a structure such as:
+```json
+{
+    "name": "impressiveBias",
+    "value": 250
+}
+```
 
 
