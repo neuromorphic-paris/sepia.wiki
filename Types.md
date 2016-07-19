@@ -24,6 +24,11 @@ namespace sepia {
         /// exposure measurement: polarity is false for a first threshold crossing.
         bool polarity;
     };
+}
+```
+
+```cpp
+namespace sepia {
 
     /// ChangeDetection represents the parameters of a change detection.
     struct ChangeDetection {
@@ -42,6 +47,11 @@ namespace sepia {
         /// isIncrease is false if the light is decreasing.
         bool isIncrease;
     };
+}
+```
+
+```cpp
+namespace sepia {
 
     /// ThresholdCrossing represent the parameters of a threshold crossing.
     struct ThresholdCrossing {
