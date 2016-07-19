@@ -100,7 +100,7 @@ This would validate JSON files with a structure such as:
 ```json
 {
     "name": "impressiveBias",
-    "value": 201
+    "value": 250
 }
 ```
 
