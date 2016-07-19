@@ -45,10 +45,10 @@ namespace sepia {
             virtual const ListParameter& getListParameter(
                 const std::vector<std::string>::const_iterator,
                 const std::vector<std::string>::const_iterator
-            );
+            ) const;
 
             /// getBoolean is called by a parent parameter when accessing a boolean value.
-            virtual bool getBoolean(const std::vector<std::string>::const_iterator, const std::vector<std::string>::const_iterator);
+            virtual bool getBoolean(const std::vector<std::string>::const_iterator, const std::vector<std::string>::const_iterator) const;
 
             /// getNumber is called by a parent parameter when accessing a numeric value.
             virtual double getNumber(const std::vector<std::string>::const_iterator, const std::vector<std::string>::const_iterator) const;
