@@ -1,6 +1,6 @@
 Sepia provides several classes to parse and validate JSON parameter files. These classes are organized as follows:
 
-`sepia::Parameter`: abstract class inherited by: 
+[sepia::Parameter](#sepiaparameter): abstract class inherited by: 
   - `sepia::ObjectParameter`: represents a JSON object
   - `sepia::ListParameter`: represents a JSON list
   - `sepia::BooleanParameter`: represents a JSON boolean
@@ -9,7 +9,7 @@ Sepia provides several classes to parse and validate JSON parameter files. These
   - `sepia::StringParameter`: represents a JSON string, inherited by:
     - `sepia::EnumParameter`: represents a JSON string with discrete valid values
 
----
+## sepia::Parameter
 
 `sepia::Parameter` is defined as follows:
 
@@ -72,7 +72,7 @@ namespace sepia {
 }
 ```
 
----
+## sepia::ObjectParameter
 
 `sepia::ObjectParameter` inherits `sepia::Parameter`, and exposes `begin` and `end` methods for range-based for loops. `sepia::ObjectParameter`'s constructor can be given any even number of arguments, and each pair of arguments must be a key and a unique pointer to a `Parameter` object. 
 
@@ -108,7 +108,7 @@ This would validate JSON files with a structure such as:
 }
 ```
 
----
+## sepia::ListParameter
 
 `sepia::ListParameter` inherits `sepia::Parameter`, and exposes `size`, `begin` and `end` methods for element counting and range-based for loops. `sepia::ListParameter`'s constructor must be given at least one argument, and each argument must be a unique pointer to a `Parameter` object. The last argument is used as a template to parse and validate the elements from a JSON list. The previous arguments are default values.
 
@@ -136,4 +136,5 @@ This would validate JSON files with a structure such as:
 }
 ```
 
+## sepia::BooleanParameter
 
