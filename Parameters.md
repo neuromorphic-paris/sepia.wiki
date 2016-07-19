@@ -1,13 +1,13 @@
 Sepia provides several classes to parse and validate JSON parameter files. These classes are organized as follows:
 
-[sepia::Parameter](#sepiaparameter): abstract class inherited by: 
-  - [sepia::ObjectParameter](#sepiaobjectparameter): represents a JSON object
-  - [sepia::ListParameter](#sepialistparameter): represents a JSON list
-  - [sepia::BooleanParameter](#sepiabooleanparameter): represents a JSON boolean
-  - [sepia::NumberParameter](#sepianumberparameter): represents a JSON number, inherited by:
-    - [sepia::CharParameter](#sepiacharparameter): represents a JSON number in the range `[0, 255]`
-  - [sepia::StringParameter](#sepiastringparameter): represents a JSON string, inherited by:
-    - [sepia::EnumParameter](#sepiaenumparameter): represents a JSON string with discrete valid values
+[sepia::Parameter](#sepiaparameter) is an abstract class inherited by: 
+  - [sepia::ObjectParameter](#sepiaobjectparameter) represents a JSON object
+  - [sepia::ListParameter](#sepialistparameter) represents a JSON list
+  - [sepia::BooleanParameter](#sepiabooleanparameter) represents a JSON boolean
+  - [sepia::NumberParameter](#sepianumberparameter) represents a JSON number, inherited by:
+    - [sepia::CharParameter](#sepiacharparameter) represents a JSON number in the range `[0, 255]`
+  - [sepia::StringParameter](#sepiastringparameter) represents a JSON string, inherited by:
+    - [sepia::EnumParameter](#sepiaenumparameter) represents a JSON string with discrete valid values
 
 ## sepia::Parameter
 
