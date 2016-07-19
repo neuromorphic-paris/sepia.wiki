@@ -15,5 +15,6 @@ namespace sepia {
             virtual bool pop(Event& event);
     };
 }
+```
 
 - `size` is the maximum number of objects held by the FIFO at once.
