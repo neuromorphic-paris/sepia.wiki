@@ -68,6 +68,7 @@ namespace sepia {
 
     };
 }
+```
 
 `sepia::ObjectParameter` inherits `sepia::Parameter`, and exposes `begin` and `end` methods for range-based for loops. `sepia::ObjectParameter`'s constructor can be given any pair number of arguments, alternating keys and unique pointers to `Parameter` objects. 
 
@@ -84,8 +85,25 @@ namespace sepia {
             /// end returns an iterator to the end of the contained parameters map.
             virtual std::unordered_map<std::string, std::unique_ptr<Parameter>>::const_iterator end() const;
 }
-
 ```
+
+The following is valid and generates a `Parameter` that acts as a JSON validator:
+
+```cpp
+auto parameter = sepia::make_unique<sepia::ObjectParameter>(
+    "name", sepia::make_unique<sepia::StringParameter>(""),
+    "value", sepia::make_unique<sepia::CharParameter>(200)
+);
+```
+
+This would validate JSON files with a structure such as:
+```json
+{
+    "name": "impressiveBias",
+    "value": 201
+}
+```
+
 
 
 
