@@ -18,4 +18,9 @@ namespace opalKellyAtisSepia {
 }
 ```
 
-
+- The statement `handleEvent(sepia::Event event)`, where `handleEvent` is an `HandleEvent`, must be valid.
+- The statement `handleException(std::exception_ptr exception)` must be valid.
+- `filename` is the target file path (absolute or relative to the compiled executable).
+- `slowDownToRealTime`, if `true`, uses an internal clock to prevent events from being generated before their timestamp. Events are read as fast as possible otherwise.
+- `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, the `EndOfFileReached` exception is thrown.
+- 
