@@ -28,8 +28,19 @@ namespace opalKellyAtisSepia {
 `make_logObservable` can be used to create a log observable from functors:
 
 ```cpp
-auto logObservable = opalKellyAtisSepia::make_log()
+auto logObservable = opalKellyAtisSepia::make_logObservable(
+    [](sepia::Event event) {
+        // do something with event
+    },
+    [](std::exception_ptr exception) {
+        // do something with exception
+    },
+    "/Users/Bob/Desktop/recording.oka",
+    true,
+    []() -> bool {
+        return true;
+    }
+);
+```
 
-
-
-    template<typename HandleEvent, typename HandleException>
+This example reads the file */Users/Bob/Desktop/recording.oka* and produces events in real time. It loops once the end of the file is reached.
