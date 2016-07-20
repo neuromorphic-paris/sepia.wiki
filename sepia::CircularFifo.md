@@ -1,3 +1,5 @@
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+
 `sepia::CircularFifo` can be inherited to give a class a FIFO behavior. The FIFO works only with `sepia::Event` objects. It can be written and read concurrently from different threads.
 
 ```cpp
