@@ -15,4 +15,4 @@ namespace opalKellyAtisSepia {
 }
 ```
 
-- `compress` is used to turn events into bytes. Pass `Compress(timestampOffset)` to the constructor to use `timestampOffset` as the initial timestamp in the log file. 
+- `compress` is used to turn events into bytes. Pass `Compress(timestampOffset)` to the constructor to use `timestampOffset` as the initial timestamp in the log file. See [[opalKellyAtis::Compress]] for details.
