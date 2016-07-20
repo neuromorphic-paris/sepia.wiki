@@ -28,5 +28,5 @@ auto split = sepia::make_split(
     [](sepia::ThresholdCrossing thresholdCrossing) {
         // do something with thresholdCrossing
     }
-)
+);
 ```
