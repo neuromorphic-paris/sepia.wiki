@@ -1,3 +1,5 @@
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+
 `sepia::Camera` represents a generic event-based camera.
 
 ```cpp
