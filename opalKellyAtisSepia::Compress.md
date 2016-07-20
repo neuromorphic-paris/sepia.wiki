@@ -7,5 +7,6 @@ namespace opalKellyAtisSepia {
             Compress(int64_t timestampOffset = 0);
     };
 }
+```
 
 - `timestampOffset` is the initial timestamp used to write the bytes.
