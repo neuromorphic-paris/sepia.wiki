@@ -1,3 +1,5 @@
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+
 Sepia provides several classes to parse and validate JSON parameter files. These classes are organized as follows:
 
 [sepia::Parameter](#sepiaparameter) is an abstract class inherited by: 
