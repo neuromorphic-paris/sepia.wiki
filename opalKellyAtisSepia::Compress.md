@@ -5,6 +5,9 @@ namespace opalKellyAtisSepia {
     class Compress {
         public:
             Compress(int64_t timestampOffset = 0);
+
+            /// operator() handles an event.
+            virtual std::vector<unsigned char> operator()(sepia::Event event);
     };
 }
 ```
