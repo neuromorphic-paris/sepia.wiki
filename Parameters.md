@@ -94,7 +94,7 @@ namespace sepia {
 }
 ```
 
-The following is valid and generates a `Parameter` that acts as a JSON validator:
+The following creates a `Parameter` for JSON validation:
 
 ```cpp
 auto parameter = sepia::make_unique<sepia::ObjectParameter>(
@@ -103,7 +103,7 @@ auto parameter = sepia::make_unique<sepia::ObjectParameter>(
 );
 ```
 
-This would validate JSON files with a structure such as:
+It would validate JSON files with a structure such as:
 ```json
 {
     "name": "impressiveBias",
@@ -133,7 +133,7 @@ namespace sepia {
 }
 ```
 
-The following is valid and generates a `Parameter` that acts as a JSON validator for a list of chars, and which default to a list with two elements (`200` and `201`):
+The following creates a `Parameter` that can validate a list of chars. It defaults to a list with two elements (`200` and `201`):
 
 ```cpp
 auto parameter = sepia::make_unique<sepia::ListParameter>(
