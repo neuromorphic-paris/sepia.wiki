@@ -75,7 +75,11 @@ namespace opalKellyAtisSepia {
 
 ```cpp
 auto camera = opalKellyAtisSepia::make_camera(
-
-)
-
+    [](sepia::Event event) {
+        // do something with event
+    },
+    [](std::exception_ptr exception) {
+        // do something with exception
+    }
+);
 ```
