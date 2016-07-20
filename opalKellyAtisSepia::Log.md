@@ -5,7 +5,12 @@ namespace opalKellyAtisSepia {
     class Log : public sepia::Log<Compress> {
         public:
 
-    };
-};
+            /// siganture is a string identifying the file type.
+            static std::string signature;
 
-    class Log : public sepia::Log<Compress>
+           Log(Compress compress = Compress());
+    };
+}
+```
+
+- `compress` is used to turn events into bytes. Pass `Compress(timestampOffset)` to the constructor to use `timestampOffset`as initial timestamp in the log file. 
