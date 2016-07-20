@@ -1,3 +1,5 @@
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+
 `sepia::Split` separates a stream of events into a stream of change detections and a stream of threshold crossings.
 
 ```cpp
