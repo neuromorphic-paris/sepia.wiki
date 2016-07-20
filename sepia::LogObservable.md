@@ -18,6 +18,7 @@ namespace sepia {
                 std::function<bool()> mustRestart = []() -> bool {
                     return false;
                 }
+            );
     };
 }
 ```
