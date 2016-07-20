@@ -56,6 +56,7 @@ namespace opalKellyAtisSepia {
                 std::string serial = std::string(),
                 std::chrono::milliseconds sleepDuration = std::chrono::milliseconds(10),
                 Expand expand = Expand()
-            )
+            );
+    };
 }
 ```
