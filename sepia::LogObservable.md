@@ -30,4 +30,4 @@ namespace sepia {
 - `signature` is the characters list written at the beginning of the file. It validates the file type.
 - `eventLength` is the length of an event in bytes.
 - `slowDownToRealTime`, if `true`, uses an internal clock to prevent events from being generated before their timestamp. Events are read as fast as possible otherwise.
-- `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, `EndOfFileReached` is thrown.
+- `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, the `EndOfFile` exception is thrown.
