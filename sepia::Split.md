@@ -15,8 +15,8 @@ namespace sepia {
 }
 ``` 
 
-- The statement `handleChangeDetection(sepia::ChangeDetection changeDetection)`, where `handleChangeDetection` is a `HandleChangeDetection`, must be valid.
-- The statement `handleThresholdCrossing(sepia::thresholdCrossing thresholdCrossing)`, where handleThresholdCrossing is a HandleThresholdCrossing, must be valid.
+- The statement `handleChangeDetection(changeDetection)`, where `handleChangeDetection` is a `HandleChangeDetection` and `changeDetection` a `sepia::ChangeDetection`, must be valid.
+- The statement `handleThresholdCrossing(thresholdCrossing)`, where handleThresholdCrossing is a HandleThresholdCrossing and thresholdCrossing a `sepia::thresholdCrossing`, must be valid.
 
 It is possible to create a `sepia::Split` from functors with `sepia::make_split`:
 
