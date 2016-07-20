@@ -1,6 +1,6 @@
 In header [&lt;opalKellyAtisSepia.hpp&gt;](../blob/master/source/opalKellyAtisSepia.hpp).
 
-opalKellyAtisSepia::LogObservable is a simplified [[sepia::LogObservable]] constructor to use with the Opal Kelly Atis.
+`opalKellyAtisSepia::LogObservable` is a simplified [[sepia::LogObservable]] constructor to use with the Opal Kelly Atis.
     
 ```cpp
 namespace opalKellyAtisSepia {
