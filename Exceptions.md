@@ -1,3 +1,5 @@
+In header `<sepia.hpp>`.
+
 Sepia defines the following exceptions:
 
 ```cpp
