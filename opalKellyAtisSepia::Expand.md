@@ -1,0 +1,1 @@
+`opalKellyAtisSepia::Expand` turns an unsigned char stream into a sepia::Event stream. It is meant to work on unsigned char streams encoded with [[opalKellyAtisSepia::Compress]].
