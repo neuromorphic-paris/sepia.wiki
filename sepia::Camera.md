@@ -7,6 +7,7 @@ namespace sepia {
     class Camera : public virtual Observable {
         public:
             Camera() : Observable() {}
+    };
 }
 ```
 
@@ -22,7 +23,7 @@ namespace sepia {
                 HandleException handleException,
                 std::size_t fifoSize = 1 << 24,
                 std::chrono::milliseconds sleepDuration = std::chrono::milliseconds(10)
-            )
+            );
     };
 }
 ```
