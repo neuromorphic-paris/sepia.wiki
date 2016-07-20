@@ -11,3 +11,5 @@ namespace opalKellyAtisSepia {
     };
 }
 ```
+
+- `timestampOffset` is the initial timestamp used to read the bytes.
