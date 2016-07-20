@@ -45,4 +45,4 @@ auto logObservable = opalKellyAtisSepia::make_logObservable(
 );
 ```
 
-This example reads the file */Users/Bob/Desktop/recording.oka* and produces events in real time. It loops once the end of the file is reached.
+This example reads the file */Users/Bob/Desktop/recording.oka* and produces events in real time. It loops when the end of the file is reached.
