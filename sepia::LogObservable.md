@@ -1,3 +1,5 @@
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+
 `sepia::LogObservable` reads and decodes events from a file.
 
 ```cpp
@@ -28,6 +30,5 @@ namespace sepia {
 - `eventLength` is the length of an event in bytes.
 - `slowDownToRealTime`, if `true`, uses an internal clock to prevent events from being generated before their timestamp. Events are read as fast as possible otherwise.
 - `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, the `EndOfFileReached` exception is thrown.
-
 
 
