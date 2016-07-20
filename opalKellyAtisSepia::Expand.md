@@ -1,6 +1,6 @@
 In header [&lt;opalKellyAtisSepia.hpp&gt;](../blob/master/source/opalKellyAtisSepia.hpp).
 
-`opalKellyAtisSepia::Expand` turns an unsigned char stream into a sepia::Event stream. It is meant to work on unsigned char streams encoded with [[opalKellyAtisSepia::Compress]].
+`opalKellyAtisSepia::Expand` turns an unsigned char stream into a sepia::Event stream. It is meant to work on unsigned char streams encoded with [[opalKellyAtisSepia::Compress]]. Since some bytes may represent timestamp overflows, expand may not return a event every time it is called. Therefore, it returns a boolean to tell wether an event was generated, and takes a reference to an event to be overridden as argument.
 
 ```cpp
 namespace opalKellyAtisSepia {
