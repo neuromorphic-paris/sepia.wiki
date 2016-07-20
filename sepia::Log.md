@@ -23,3 +23,5 @@ namespace sepia {
     };
 }
 ```
+
+- The statement `compress(sepia::Event event)` must be valid and return a `std::vector<unsigned char>`.
