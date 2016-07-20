@@ -1,4 +1,4 @@
-In header [<sepia.hpp>](../blob/master/source/sepia.hpp).
+In header [sepia.hpp](../blob/master/source/sepia.hpp).
 
 `make_unique` is a c++14 feature, quite useful to create `std::unique_ptr` of any kind without code duplication and explicit `new` use.
 
