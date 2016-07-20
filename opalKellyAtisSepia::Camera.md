@@ -1,4 +1,4 @@
-`opalKellyAtisSepia::Camera` represents an ATIS connected to an Opal Kelly board. It is an abstract class, meant as a generic pointer to a specialized camera. It also holds static functions.
+`opalKellyAtisSepia::Camera` represents an ATIS connected to an Opal Kelly board. It is an abstract class, meant as a generic pointer to a specialized camera. It also holds static functions. It inherits [[sepia::Camera]].
 
 ```cpp
 namespace opalKellyAtisSepia {
