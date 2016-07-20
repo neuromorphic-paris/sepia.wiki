@@ -17,7 +17,7 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[sepia::Camera]]
 - [[Parameters]]
 
-The following pages contain the Opal Kelly Atis Sepia documentation, meant for advanced users looking for specific information. Not that In header [&lt;opalKellyAtisSepia.hpp&gt;](../blob/master/source/opalKellyAtisSepia.hpp) includes In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+The following pages contain the Opal Kelly Atis Sepia documentation, meant for advanced users looking for specific information. Not that the header [&lt;opalKellyAtisSepia.hpp&gt;](../blob/master/source/opalKellyAtisSepia.hpp) includes In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
 - [[opalKellyAtisSepia::Compress]]
 - [[opalKellyAtisSepia::Expand]]
