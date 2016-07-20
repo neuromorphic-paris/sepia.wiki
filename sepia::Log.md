@@ -1,3 +1,5 @@
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+
 `sepia::Log` encodes and writes the given events to a file. It is an abstract class.
 
 ```cpp
