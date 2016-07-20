@@ -25,7 +25,11 @@ namespace opalKellyAtisSepia {
 - `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, the `EndOfFileReached` exception is thrown.
 - `expand` is used to turn bytes into events. Pass `Expand(timestampOffset)` to the constructor to use `timestampOffset` as the initial timestamp for the read file.
 
-`make_logObservable` can be used to create a log observable from functors.
+`make_logObservable` can be used to create a log observable from functors:
+
+```cpp
+auto logObservable = opalKellyAtisSepia::make_log()
+
 
 
     template<typename HandleEvent, typename HandleException>
