@@ -27,7 +27,7 @@ namespace sepia {
 - The statement `handleException(exception)`, where `exception` is a `std::exception_ptr`, must be valid.
 - `filename` is the target file path (absolute or relative to the compiled executable).
 - The statement `expand(bytes, event)`, where `byte` is a `std::vector<unsigned char>` and `event` a `sepia::Event&`, must be valid and return a boolean.
-- `signature` is the characters list written in the file beginning. It validates the file type.
+- `signature` is the characters list written at the beginning of the file. It validates the file type.
 - `eventLength` is the length of an event in bytes.
 - `slowDownToRealTime`, if `true`, uses an internal clock to prevent events from being generated before their timestamp. Events are read as fast as possible otherwise.
-- `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, the `EndOfFileReached` exception is thrown.
+- `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, `EndOfFileReached` is thrown.
