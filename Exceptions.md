@@ -15,6 +15,7 @@ namespace sepia {
 
 ```cpp
 namespace sepia {
+
     /// UnwritableFile is thrown whenan output file is not writable.
     class UnwritableFile : public std::runtime_error {
         public:
