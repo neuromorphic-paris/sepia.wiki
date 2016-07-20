@@ -69,4 +69,13 @@ namespace opalKellyAtisSepia {
 - `fifoSize` is the size of the circular FIFO held by the camera.
 - `serial` is a target serial to connect to.
 - `sleepDuration` is the idle time after an unsuccessful ATIS polling.
+- `expand` is used to turn bytes into events. Pass `Expand(timestampOffset)` to the constructor to use `timestampOffset` as the initial timestamp for the read file. See [[opalKellyAtisSepia::Expand]] for details.
 
+`opalKellyAtisSepia::make_camera` can be used to create an `opalKellyAtisSepia::Camera` from functors:
+
+```cpp
+auto camera = opalKellyAtisSepia::make_camera(
+
+)
+
+```
