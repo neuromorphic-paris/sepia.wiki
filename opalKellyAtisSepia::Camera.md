@@ -63,8 +63,8 @@ namespace opalKellyAtisSepia {
 }
 ```
 
-- The statement `handleEvent(sepia::Event event)`, where `handleEvent` is an `HandleEvent`, must be valid.
-- The statement `handleException(std::exception_ptr exception)` must be valid.
+- The statement `handleEvent(event)`, where `event` is a `sepia::Event`, must be valid.
+- The statement `handleException(exception)`, is exception a `std::exception_ptr`, must be valid.
 - `unvalidatedParameter` defines parameters to override default values. See [[Advanced ATIS setup]] for details.
 - `fifoSize` is the size of the circular FIFO held by the camera.
 - `serial` is a target serial to connect to.
