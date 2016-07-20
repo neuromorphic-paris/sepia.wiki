@@ -9,7 +9,7 @@ namespace opalKellyAtisSepia {
             Expand(int64_t timestampOffset = 0);
 
             /// operator() handles unsigned chars.
-            virtual bool operator()(std::vector<unsigned char> bytes, sepia::Event& event)
+            virtual bool operator()(std::vector<unsigned char> bytes, sepia::Event& event);
     };
 }
 ```
