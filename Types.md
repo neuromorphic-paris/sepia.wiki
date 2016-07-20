@@ -1,3 +1,5 @@
+In header `<sepia.hpp>`.
+
 Sepia defines three structures:
 
 ```cpp
