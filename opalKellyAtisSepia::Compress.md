@@ -1,4 +1,4 @@
-`opalKellyAtisSepia::Compress` turns events into bytes. It uses the same compression as the one used by the ATIS for USB communication.
+`opalKellyAtisSepia::Compress` turns a sepia::Event stream into an unsigned char stream. It uses the same compression as the one used by the ATIS for USB communication. It is meant to be used with [[opalKellyAtisSepia::Expand]].
 
 ```cpp
 namespace opalKellyAtisSepia {
