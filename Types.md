@@ -1,4 +1,4 @@
-In header `<sepia.hpp>`.
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
 Sepia defines three structures:
 
