@@ -1,3 +1,5 @@
+In header `<sepia.hpp>`.
+
 `make_unique` is a c++14 feature, quite useful to create `std::unique_ptr` of any kind without code duplication and explicit `new` use.
 
 Since the Sepia library is c++11 compatible, it implements its own `make_unique`.
