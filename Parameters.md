@@ -76,6 +76,23 @@ namespace sepia {
 }
 ```
 
+- `keys` is an ordered list of keys to access. As an example, to access `bias` in the structure:
+
+```json
+{
+    "first category": {
+        "first sub-category": {
+            "bias": 230
+        }
+    },
+    "second category": {
+        ...
+    }
+}
+```
+
+`keys` must have the value `std::vector<std::string({"first category", "first sub-category", "bias"})`.
+
 ## sepia::ObjectParameter
 
 `sepia::ObjectParameter` inherits `sepia::Parameter`, and exposes `begin` and `end` methods for range-based for loops. `sepia::ObjectParameter`'s constructor can be given any even number of arguments, and each pair of arguments must be a key and a unique pointer to a `Parameter` object. 
