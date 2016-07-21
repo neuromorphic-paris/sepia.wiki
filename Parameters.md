@@ -85,9 +85,7 @@ namespace sepia {
             "bias": 230
         }
     },
-    "second category": {
-        ...
-    }
+    "second category": {}
 }
 ```
 
