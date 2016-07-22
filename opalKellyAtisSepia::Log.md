@@ -8,9 +8,9 @@ namespace opalKellyAtisSepia {
         public:
 
             /// siganture is a string identifying the file type.
-            static std::string signature;
+            static std::string signature();
 
-           Log(Compress compress = Compress());
+            Log(Compress compress = Compress());
     };
 }
 ```
