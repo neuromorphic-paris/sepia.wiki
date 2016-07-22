@@ -17,28 +17,22 @@ namespace opalKellyAtisSepia {
             }
 
             /// defaultParameter returns the default parameter used by the Opal Kelly ATIS.
-            /// Call clone() on this parameter to generate a editable copy.
-            static const sepia::Parameter& defaultParameter() {
-                return *defaultParameterTemplate;
-            }
+            static const sepia::Parameter& defaultParameter();
 
             /// size returns the full sensor size.
-            static const std::pair<std::size_t, std::size_t> size;
+            static const std::pair<std::size_t, std::size_t> size();
+
+            /// configuration contains the settings for the digital-to-analog converters on the FPGA.
+            static const std::unordered_map<
+                std::string, std::unordered_map<
+                    std::string, std::unordered_map<
+                        std::string, uint32_t>>> configuration();
 
             Camera();
 
             /// trigger sends a trigger signal to the camera.
             /// With default settings, this signal will trigger a change detection on every pixel.
             virtual void trigger() = 0;
-
-            /// configuration contains the settings for the digital-to-analog converters on the FPGA.
-            static const std::unordered_map<
-                std::string, std::unordered_map<
-                    std::string, std::unordered_map<
-                        std::string, uint32_t>>> configuration;
-
-            /// defaultParameter contains a unique pointer to the default parameter.
-            static std::unique_ptr<sepia::Parameter> defaultParameterTemplate;
     };
 }
 ```
