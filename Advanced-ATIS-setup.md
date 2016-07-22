@@ -133,11 +133,10 @@ auto camera = opalKellyAtisSepia::make_camera(
 );
 ```
 
-If you are willing to programmatically edit the parameters, it is possible to load a read-only parameter template with the static method `opalKellyAtisSepia::Camera::defaultParameter`. Once you obtain this parameter, you need to clone it to enable modifications. It can be changed through its load method. The following snippets presents a programmatic bias change:
+If you are willing to programmatically edit the parameters, use `opalKellyAtisSepia::Camera::defaultParameter()` to get a complete copy of the default parameters. Use the load method to modify their values. The following snippets presents a programmatic bias change:
 
 ```cpp
-auto parameter = opalKellyAtisSepia::Camera::defaultParameter().clone(); // clone the parameter immediately, 
-                                                                         // since we want to modify it.
+auto parameter = opalKellyAtisSepia::Camera::defaultParameter();
 auto subsetParameter = sepia::make_unique<sepia::ObjectParameter>(
     "changeDetection", sepia::make_unique<sepia::ObjectParameter>(
         "photoreceptorFeedback", sepia::make_unique<sepia::CharParameter>(227),
@@ -157,7 +156,7 @@ auto camera = opalKellyAtisSepia::make_camera(
 );
 ```
 
-The complete parameter definition for the Opal Kelly Atis can be found in *opalKellyAtisSepia.hpp*.
+The complete parameter definition for the Opal Kelly Atis can be found in [opalKellyAtisSepia.hpp](../blob/master/source/opalKellyAtisSepia.hpp).
 
 ### Change the operating mode
 
