@@ -14,7 +14,9 @@ Sepia works with Opal Kelly Atis files (extension *.oka*). They are binary files
 
 ## Record an event stream
 
-To record an event stream, you need to create a `opalKellyAtisSepia::Log`, and use it as an event handler. Pass a reference to the `opalKellyAtisSepia::Log` to your handlers cascade to be able to start and top it. As an example:
+To record an event stream, you need to create a `opalKellyAtisSepia::Log`, and use it as an event handler. Pass a reference to the `opalKellyAtisSepia::Log` to your handlers cascade to be able to start and top it. Since template cannot deduce references, you need to explicitly specify the handler type (`opalKellyAtisSepia::Log&`) to the `make_` function.
+
+As an example:
 
 ```cpp
 opalKellyAtisSepia::Log log; // create a log handler
@@ -22,7 +24,7 @@ auto& logReference = log; // create a reference to the log object
 
 auto camera = opalKellyAtisSepia::make_camera(
     make_f(
-        make_g(
+        make_g<opalKellyAtisSepia::Log&>(
             logReference
         )
     ),
