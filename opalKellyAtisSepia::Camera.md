@@ -7,19 +7,19 @@ namespace opalKellyAtisSepia {
     class Camera : public virtual sepia::Camera {
         public:
             /// availableSerials returns a set of ports in which an Opal Kelly ATIS is connected.
-            static const std::unordered_set<std::string> availableSerials();
+            static std::unordered_set<std::string> availableSerials();
 
             /// defaultParameter returns the default parameter used by the Opal Kelly ATIS.
-            static const sepia::Parameter& defaultParameter();
+            static std::unique_ptr<sepia::Parameter> defaultParameter();
 
             /// width returns the sensor width.
-            static std::size_t width();
+            static constexpr std::size_t width();
 
             /// height returns the sensor height.
-            static std::size_t height();
+            static constexpr std::size_t height();
 
             /// configuration contains the settings for the digital-to-analog converters on the FPGA.
-            static const std::unordered_map<
+            static std::unordered_map<
                 std::string, std::unordered_map<
                     std::string, std::unordered_map<
                         std::string, uint32_t>>> configuration();
