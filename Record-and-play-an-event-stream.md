@@ -51,7 +51,7 @@ std::unique_ptr<sepia::Observable> opalKellyAtisSepia::make_logObservable(
     HandleEvent handleEvent,
     HandleException handleException,
     std::string filename,
-    bool slowDownToRealTime,
+    sepia::LogObservable::Dispatch dispatch = sepia::LogObservable::Dispatch::synchronouslyAndSkipOffset,
     MustRestart mustRestart = []() -> bool {
         return false;
     },
