@@ -23,7 +23,7 @@ namespace opalKellyAtisSepia {
 - The statement `handleEvent(event)`, where `event` is a `sepia::Event`, must be valid.
 - The statement `handleException(exception)`, is exception a `std::exception_ptr`, must be valid.
 - `filename` is the target file path (absolute or relative to the compiled executable).
-- `dispatch`
+- `dispatch` specifies when the events are dispatched.
 - `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, the `EndOfFile` exception is thrown.
 - `expand` is used to turn bytes into events. Pass `Expand(timestampOffset)` to the constructor to use `timestampOffset` as the initial timestamp for the read file. See [[opalKellyAtisSepia::Expand]] for details.
 
@@ -38,7 +38,7 @@ auto logObservable = opalKellyAtisSepia::make_logObservable(
         // do something with exception
     },
     "/Users/Bob/Desktop/recording.oka",
-    true,
+    sepia::LogObservable::Dispatch::synchronouslyAndSkipOffset,
     []() -> bool {
         return true;
     }
