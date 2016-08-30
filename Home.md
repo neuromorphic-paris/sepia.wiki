@@ -12,7 +12,7 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[Observable]]
 - [[sepia::Log]]
 - [[sepia::Split]]
-- [[sepia::SpecialisedLogObservable]]
+- [[sepia::LogObservable]]
 - [[sepia::CircularFifo]]
 - [[sepia::Camera]]
 - [[Parameters]]
@@ -22,6 +22,5 @@ The following pages contain the Opal Kelly Atis Sepia documentation, meant for a
 - [[opalKellyAtisSepia::Compress]]
 - [[opalKellyAtisSepia::Expand]]
 - [[opalKellyAtisSepia::Log]]
-- [[opalKellyAtisSepia::LogObservable]]
+- [[opalKellyAtisSepia::SpecialisedLogObservable]]
 - [[opalKellyAtisSepia::Camera]]
-
