@@ -9,7 +9,7 @@ namespace sepia {
 }
 ```
 
-`sepia::SpecialisedLogObservable` is a 
+`sepia::SpecialisedLogObservable` is a template-specialized log observable.
 
 ```cpp
 namespace sepia {
