@@ -64,7 +64,8 @@ std::unique_ptr<sepia::Observable> opalKellyAtisSepia::make_logObservable(
 - `filename` is the target *.oka* file path.
 - `dispatch` specifies when the events are dispatched. Since the events' timestamps' time reference is the time the camera was switched on, if the recording started ten seconds after the initial timestamp, then the first event will be dispatched ten seconds after the playback started. This can be very annoying. `dispatch` provides three ways to circumvent this issue:
 
-
-
+  - `sepia::LogObservable::Dispatch::synchronouslyAndSkipOffset` will immediately dispatch the first event. The following events will be dispatched in real-time (waiting for the computer's clock).
+  - `sepia::LogObservable::Dispatch::synchronously` will read the events in real-time (waiting for the computer's clock). As an example, if the first event's timestamp is `1e6`, the log observable will wait for one second before dispatching the first event.
+  - `sepia::LogObservable::Dispatch::asFastAsPossible` will dispatch the events as fast as possible. The only limit is the time it takes to handle an event.
 - `mustRestart` is any object for which the expression `mustRestart()` is correct and returns a boolean. If `true` is returned, the player will loop to the beginning when the end of the file is reached.
 - `expand` is used to turn read bytes arrays into event objects. `opalKellyAtisSepia::Expand` takes the initial timestamp (defaults to zero) as parameter. The timestamp is reset to that initial value if and when the player loops.
