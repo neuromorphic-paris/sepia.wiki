@@ -62,6 +62,6 @@ std::unique_ptr<sepia::Observable> opalKellyAtisSepia::make_logObservable(
 - `handleEvent` is any object for which the expression `handleEvent(sepia::Event event)` is correct.
 - `handleException` is any object for which the expression `handleException(std::exception_ptr exception)` is correct.
 - `filename` is the target *.oka* file path.
-- `slowDownToRealTime` determines wether an internal clock should be used to read the file at real time. If it is `false`, the events are read as fast as possible.
+-
 - `mustRestart` is any object for which the expression `mustRestart()` is correct and returns a boolean. If `true` is returned, the player will loop to the beginning when the end of the file is reached.
 - `expand` is used to turn read bytes arrays into event objects. `opalKellyAtisSepia::Expand` takes the initial timestamp (defaults to zero) as parameter. The timestamp is reset to that initial value if and when the player loops.
