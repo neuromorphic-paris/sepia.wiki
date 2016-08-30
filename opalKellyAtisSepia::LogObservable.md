@@ -1,16 +1,16 @@
 In header [&lt;opalKellyAtisSepia.hpp&gt;](../blob/master/source/opalKellyAtisSepia.hpp).
 
-`opalKellyAtisSepia::LogObservable` is a simplified [[sepia::LogObservable]] constructor to use with the Opal Kelly Atis.
+`opalKellyAtisSepia::SpecialisedLogObservable` is a simplified [[sepia::SpecialisedLogObservable|sepia::LogObservable]] constructor to use with the Opal Kelly Atis.
     
 ```cpp
 namespace opalKellyAtisSepia {
     template <typename HandleEvent, typename HandleException>
-    class LogObservable : public sepia::LogObservable<HandleEvent, HandleException, Expand> {
-            LogObservable(
+    class SpecialisedLogObservable : public sepia::LogObservable<HandleEvent, HandleException, Expand> {
+            SpecialisedLogObservable(
                 HandleEvent handleEvent,
                 HandleException handleException,
                 std::string filename,
-                bool slowDownToRealTime = false,
+                sepia::LogObservable::Dispatch dispatch = sepia::LogObservable::Dispatch::synchronouslyAndSkipOffset,
                 std::function<bool()> mustRestart = []() -> bool {
                     return false;
                 },
@@ -23,7 +23,7 @@ namespace opalKellyAtisSepia {
 - The statement `handleEvent(event)`, where `event` is a `sepia::Event`, must be valid.
 - The statement `handleException(exception)`, is exception a `std::exception_ptr`, must be valid.
 - `filename` is the target file path (absolute or relative to the compiled executable).
-- `slowDownToRealTime`, if `true`, uses an internal clock to prevent events from being generated before their timestamp. Events are read as fast as possible otherwise.
+- `dispatch`
 - `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, the `EndOfFile` exception is thrown.
 - `expand` is used to turn bytes into events. Pass `Expand(timestampOffset)` to the constructor to use `timestampOffset` as the initial timestamp for the read file. See [[opalKellyAtisSepia::Expand]] for details.
 
