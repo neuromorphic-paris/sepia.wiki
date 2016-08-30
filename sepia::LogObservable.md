@@ -4,6 +4,13 @@ In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
 ```cpp
 namespace sepia {
+    class LogObservable : public virtual Observable {
+
+}
+```
+
+```cpp
+namespace sepia {
     template <typename HandleEvent, typename HandleException, typename Expand>
     class LogObservable : public SpecialisedObservable<HandleEvent, HandleException> {
         public:
