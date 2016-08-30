@@ -33,7 +33,7 @@ namespace opalKellyAtisSepia {
 }
 ```
 
-SpecialisedCamera represents a template-specialized ATIS connected to an Opal Kelly board. It inherits [[sepia::SpecialisedCamera|sepia::Camera]]
+SpecialisedCamera represents a template-specialized ATIS connected to an Opal Kelly board. It inherits [[sepia::SpecialisedCamera|sepia::Camera]].
 
 ```cpp
 namespace opalKellyAtisSepia {
