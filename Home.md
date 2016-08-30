@@ -12,7 +12,7 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[Observable]]
 - [[sepia::Log]]
 - [[sepia::Split]]
-- [[sepia::LogObservable]]
+- [[sepia::SpecialisedLogObservable]]
 - [[sepia::CircularFifo]]
 - [[sepia::Camera]]
 - [[Parameters]]
