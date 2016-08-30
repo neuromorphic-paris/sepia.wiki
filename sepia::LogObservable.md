@@ -9,12 +9,14 @@ namespace sepia {
 }
 ```
 
+`sepia::SpecialisedLogObservable` is a 
+
 ```cpp
 namespace sepia {
     template <typename HandleEvent, typename HandleException, typename Expand>
-    class LogObservable : public SpecialisedObservable<HandleEvent, HandleException> {
+    class SpecialisedLogObservable : public SpecialisedObservable<HandleEvent, HandleException> {
         public:
-            LogObservable(
+            SpecialisedLogObservable(
                 HandleEvent handleEvent,
                 HandleException handleException,
                 std::string filename,
