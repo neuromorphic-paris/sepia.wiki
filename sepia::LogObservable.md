@@ -1,11 +1,12 @@
 In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
-`sepia::LogObservable` reads and decodes events from a file.
+`sepia::LogObservable` reads and decodes events from a file. It inherits [[Observable]].
 
 ```cpp
 namespace sepia {
     class LogObservable : public virtual Observable {
-
+        
+    };
 }
 ```
 
