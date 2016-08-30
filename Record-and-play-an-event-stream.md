@@ -40,7 +40,7 @@ log.start("/Users/Bob/Desktop/recording-2.oka"); // restart logging
                                                  // the existing file
 ```
 
-If you do not call `log.stop()`, it will be called for you when the program ends. However, using *Control-C* may result in event loss.
+If you do not call `log.stop()`, it will be called for you when the program ends. However, using *Control-C* may result in event loss. The events' timestamps' time reference (the timestamp `0`) is the time the camera was switched on. Therefore, it is possible to retrieve the time difference between two recordings (if the camera was not switched off or reset in-between).  
 
 ## Play an event stream
 
@@ -62,6 +62,9 @@ std::unique_ptr<sepia::Observable> opalKellyAtisSepia::make_logObservable(
 - `handleEvent` is any object for which the expression `handleEvent(sepia::Event event)` is correct.
 - `handleException` is any object for which the expression `handleException(std::exception_ptr exception)` is correct.
 - `filename` is the target *.oka* file path.
--
+- `dispatch` specifies when the events are dispatched. Since the events' timestamps' time reference is the time the camera was switched on, if the recording started ten seconds after the initial timestamp, then the first event will be dispatched ten seconds after the playback started. This can be very annoying. `dispatch` provides three ways to circumvent this issue:
+
+
+
 - `mustRestart` is any object for which the expression `mustRestart()` is correct and returns a boolean. If `true` is returned, the player will loop to the beginning when the end of the file is reached.
 - `expand` is used to turn read bytes arrays into event objects. `opalKellyAtisSepia::Expand` takes the initial timestamp (defaults to zero) as parameter. The timestamp is reset to that initial value if and when the player loops.
