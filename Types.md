@@ -19,8 +19,8 @@ namespace sepia {
         /// timestamp represents the event's timestamp.
         int64_t timestamp;
 
-        /// isExposureMeasurement is false if the event is a change detection, and true if it is an exposure measurement.
-        bool isExposureMeasurement;
+        /// isThresholdCrossing is false if the event is a change detection, and true if it is a threshold crossing.
+        bool isThresholdCrossing;
 
         /// change detection: polarity is false if the light is decreasing.
         /// exposure measurement: polarity is false for a first threshold crossing.
