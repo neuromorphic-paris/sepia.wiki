@@ -1,34 +1,25 @@
 In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
-`sepia::Camera` represents a generic event-based camera.
+`sepia::Camera` represents a generic event-based camera. It implements a thread-safe circular FIFO, and starts a thread during construction for dispatching events stored in the FIFO. Actual cameras must inherit `sepia::Camera` and start a second thread at construction for polling the camera and filling the FIFO.
 
 ```cpp
 namespace sepia {
-    class Camera : public virtual Observable {
-        public:
-            Camera() : Observable() {}
-    };
-}
-```
 
-`sepia::SpecialisedCamera` represents a template-specialized generic event-based camera. It includes a polling mechanism.
-
-```cpp
-namespace sepia { 
-    template <typename HandleEvent, typename HandleException>
-    class SpecialisedCamera : public virtual Camera, public SpecialisedObservable<HandleEvent, HandleException>, public CircularFifo {
+    /// SpecialisedCamera represents a template-specialised generic event-based camera.
+    template <typename EventType, typename HandleEvent, typename HandleException>
+    class SpecialisedCamera {
         public:
             SpecialisedCamera(
                 HandleEvent handleEvent,
                 HandleException handleException,
-                std::size_t fifoSize = 1 << 24,
-                std::chrono::milliseconds sleepDuration = std::chrono::milliseconds(10)
-            );
+                std::size_t fifoSize,
+                std::chrono::milliseconds sleepDuration
+           );
     };
 }
 ```
 
-- The statement `handleEvent(event)`, where `event` is a `sepia::Event `, must be valid.
+- The statement `handleEvent(event)`, where `event` has the type `EventType`, must be valid.
 - The statement `handleException(exception)`, where `exception` is a `std::exception_ptr`, must be valid.
-- `fifoSize` is the size of the circular FIFO held by the camera.
+- `fifoSize` is the size of the circular FIFO.
 - `sleepDuration` is the idle time after an unsuccessful FIFO polling.
