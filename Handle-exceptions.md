@@ -4,10 +4,10 @@
 2. [Camera exceptions](#camera-exceptions)
   1. [Constructor exceptions](#constructor-exceptions)
   2. [Runtime exceptions](#runtime-exceptions)
-3. [Log observable exceptions](#log-observable-exceptions)
+3. [Event stream observable exceptions](#event-stream-observable-exceptions)
   1. [Constructor exceptions](#constructor-exceptions-1)
   2. [Runtime exceptions](#runtime-exceptions-1)
-4. [Log exceptions](#log-exceptions)
+4. [Event stream writer exceptions](#event-stream-writer-exceptions)
 5. [Parameter exceptions](#parameter-exceptions)
 
 ---
