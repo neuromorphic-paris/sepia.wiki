@@ -30,7 +30,29 @@ namespace sepia {
     /// WrongSignature is thrown when an input file does not have the expected signature.
     class WrongSignature : public std::runtime_error {
         public:
-            WrongSignature();
+            WrongSignature(std::string filename);
+    };
+}
+```
+
+```cpp
+namespace sepia {
+
+    /// UnsupportedVersion is thrown when an Event Stream file uses an unsupported version.
+    class UnsupportedVersion : public std::runtime_error {
+        public:
+            UnsupportedVersion(std::string filename);
+    };
+}
+```
+
+```cpp
+namespace sepia {
+
+    /// UnsupportedMode is thrown when an Event Stream file uses an unsupported mode.
+    class UnsupportedMode : public std::runtime_error {
+        public:
+            UnsupportedMode(std::string filename);
     };
 }
 ```
