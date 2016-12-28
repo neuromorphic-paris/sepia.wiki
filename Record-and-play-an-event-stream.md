@@ -8,7 +8,7 @@
 
 ## File format
 
-Sepia works with Opal Kelly Atis files (extension *.oka*). They are binary files with the following content:
+Sepia uses [Event Stream](https://github.com/neuromorphic-paris/eventStream) files. They are binary files with the following content:
   - The thirteen first bytes are `0x6f`, `0x70`, `0x61`, `0x6c`, `0x4b`, `0x65`, `0x6c`, `0x6c`, `0x79`, `0x41`, `0x74`, `0x69`, `0x73` (`opalkellyatis` in ASCII).
   - Every following group of 4 bytes represents an event. Special events increment the timestamp offset. See `opalKellyAtisSepia::Expand` for the conversion function from these bytes to event objects.
 
