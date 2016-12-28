@@ -12,7 +12,7 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[sepia::Split]]
 - [[sepia::EventStreamWriter]]
 - [[sepia::EventStreamObservable]]
-- [[sepia::Camera]]
+- [[sepia::SpecialisedCamera]]
 - [[Parameters]]
 
 The following pages contain the Opal Kelly Atis Sepia documentation, meant for advanced users looking for specific information. Not that the header [&lt;opalKellyAtisSepia.hpp&gt;](../blob/master/source/opalKellyAtisSepia.hpp) includes the header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
