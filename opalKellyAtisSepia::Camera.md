@@ -1,10 +1,10 @@
 In header [&lt;opalKellyAtisSepia.hpp&gt;](../blob/master/source/opalKellyAtisSepia.hpp).
 
-`opalKellyAtisSepia::Camera` represents an ATIS connected to an Opal Kelly board. It is an abstract class, meant as a generic pointer to a specialized camera. It also holds static functions. It inherits [[sepia::Camera]].
+`opalKellyAtisSepia::Camera` represents an ATIS connected to an Opal Kelly board. It is an abstract class, meant as a generic pointer to a specialized camera. It also holds static functions.
 
 ```cpp
 namespace opalKellyAtisSepia {
-    class Camera : public virtual sepia::Camera {
+    class Camera {
         public:
             /// availableSerials returns a set of ports in which an Opal Kelly ATIS is connected.
             static std::unordered_set<std::string> availableSerials();
@@ -33,12 +33,12 @@ namespace opalKellyAtisSepia {
 }
 ```
 
-SpecialisedCamera represents a template-specialized ATIS connected to an Opal Kelly board. It inherits [[sepia::SpecialisedCamera|sepia::Camera]].
+`opalKellyAtisSepia::SpecialisedCamera` represents a template-specialized ATIS connected to an Opal Kelly board. It inherits [[sepia::SpecialisedCamera|sepia::SpecialisedCamera]] and `opalKellyAtisSepia::Camera`.
 
 ```cpp
 namespace opalKellyAtisSepia {
     template <typename HandleEvent, typename HandleException>
-    class SpecialisedCamera : public virtual Camera, public sepia::SpecialisedCamera<HandleEvent, HandleException>
+    class SpecialisedCamera : public Camera, public sepia::SpecialisedCamera<sepia::Event, HandleEvent, HandleException>
         public:
             SpecialisedCamera<HandleEvent, HandleException>(
                 HandleEvent handleEvent,
@@ -46,8 +46,7 @@ namespace opalKellyAtisSepia {
                 std::unique_ptr<sepia::UnvalidatedParameter> unvalidatedParameter = sepia::make_unique<sepia::UnvalidatedParameter>(std::string()),
                 std::size_t fifoSize = 1 << 24,
                 std::string serial = std::string(),
-                std::chrono::milliseconds sleepDuration = std::chrono::milliseconds(10),
-                Expand expand = Expand()
+                std::chrono::milliseconds sleepDuration = std::chrono::milliseconds(10)
             );
     };
 }
