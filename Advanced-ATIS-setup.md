@@ -19,8 +19,7 @@ std::unique_ptr<opalKellyAtisSepia::Camera> opalKellyAtisSepia::make_camera(
     std::unique_ptr<sepia::UnvalidatedParameter> unvalidatedParameter = sepia::make_unique<sepia::UnvalidatedParameter>(std::string()),
     std::size_t fifoSize = 1 << 24,
     std::string serial = std::string(),
-    std::chrono::milliseconds sleepDuration = std::chrono::milliseconds(10),
-    opalKellyAtisSepia::Expand expand = opalKellyAtisSepia::Expand()
+    std::chrono::milliseconds sleepDuration = std::chrono::milliseconds(10)
 );
 
 ```
@@ -31,7 +30,6 @@ std::unique_ptr<opalKellyAtisSepia::Camera> opalKellyAtisSepia::make_camera(
 - `fifoSize` is the number of `sepia::Event` that can be stored in Sepia's buffer. Unlike the FIFO on the ATIS, this buffer is stored on the computer. It makes it possible to poll the ATIS to avoid a FIFO overflow even if the handling algorithm is not real-time. `1 << 24` equals 16 MiB (roughly 16.7 MB).
 - `serial` is the target ATIS serial number. If the provided serial is an empty string, a camera is randomly chosen among the available ones. Use the static method `opalKellyAtisSepia::Camera::availableSerials()` to list the available cameras.
 - `sleepDuration` is the sleep time between two empty camera polls. It is a trade-off between little latency (short sleep duration) and little processor usage (long sleep duration).
-- `expand` is used to turn bytes arrays sent by the camera into event objects. `opalKellyAtisSepia::Expand` takes the initial timestamp (defaults to zero) as parameter. 
 
 In c++, you need to specify every argument listed before the one you want to modify. As an example, if you want to use the camera with serial *141100086C*, but are willing to keep the default `unvalidatedParameter` and `fifoSize`, you need to write:
 
