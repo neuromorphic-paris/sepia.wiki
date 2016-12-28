@@ -1,6 +1,6 @@
 In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
-`sepia::Camera` represents a generic event-based camera. It implements a thread-safe circular FIFO, and starts a thread during construction for dispatching events stored in the FIFO. Actual cameras must inherit `sepia::Camera` and start a second thread at construction for polling the camera and filling the FIFO.
+`sepia::SpecialisedCamera` is an abstract event-based camera. It implements a thread-safe circular FIFO, and starts a thread during construction for dispatching events stored in the FIFO. Actual cameras must inherit `sepia::Camera` and start a second thread at construction for polling the camera and filling the FIFO.
 
 ```cpp
 namespace sepia {
