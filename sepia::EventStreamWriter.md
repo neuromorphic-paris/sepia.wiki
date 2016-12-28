@@ -10,11 +10,11 @@ namespace sepia {
         public:
             EventStreamWriter();
 
-        /// open is a thread-safe method to start logging events to the given file.
-        virtual void open(std::string filename);
+            /// open is a thread-safe method to start logging events to the given file.
+            virtual void open(std::string filename);
 
-        /// close is a thread-safe method to stop logging the events and close the file.
-        virtual void close();
+            /// close is a thread-safe method to stop logging the events and close the file.
+            virtual void close();
     };
 }
 ```
