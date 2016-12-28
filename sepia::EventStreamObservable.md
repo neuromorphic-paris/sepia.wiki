@@ -37,9 +37,11 @@ namespace sepia {
                 HandleEvent handleEvent,
                 HandleException handleException,
                 std::string filename,
-                EventStreamObservable::Dispatch dispatch,
-                std::function<bool()> mustRestart,
-                std::size_t chunkSize
+                EventStreamObservable::Dispatch dispatch = EventStreamObservable::Dispatch::synchronouslyAndSkipOffset,
+                std::function<bool()> mustRestart =  = []() -> bool {
+                    return false;
+                },
+                std::size_t chunkSize = 1 << 10
             );
     };
 }
@@ -52,17 +54,18 @@ namespace sepia {
 - `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, the `EndOfFile` exception is thrown.
 - `chunkSize` is the number of bytes in each read chunk. Bytes are grouped for reading to increase performance.
 
-`sepia::make_eventStreamObservable` creates an event stream observable from functors.
+`sepia::make_eventStreamObservable` can be used to create an event stream observable from functors.
 
-    /// make_eventStreamObservable creates an event stream observable from functors.
-    template<typename HandleEvent, typename HandleException>
-    std::unique_ptr<SpecialisedEventStreamObservable<HandleEvent, HandleException>> make_eventStreamObservable(
-        HandleEvent handleEvent,
-        HandleException handleException,
-        std::string filename,
-        EventStreamObservable::Dispatch dispatch = EventStreamObservable::Dispatch::synchronouslyAndSkipOffset,
-        std::function<bool()> mustRestart = []() -> bool {
-            return false;
-        },
-        std::size_t chunkSize = 1 << 10
-    )
+opalKellyAtisSepia::make_camera can be used to create an opalKellyAtisSepia::Camera from functors:
+
+```
+auto eventStreamObservable = sepia::make_eventStreamObservable(
+    [](sepia::Event event) {
+        // do something with event
+    },
+    [](std::exception_ptr exception) {
+        // do something with exception
+    },
+    "/Users/"
+);
+```
