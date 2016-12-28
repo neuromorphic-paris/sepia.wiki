@@ -58,7 +58,7 @@ namespace sepia {
 
 opalKellyAtisSepia::make_camera can be used to create an opalKellyAtisSepia::Camera from functors:
 
-```
+```cpp
 auto eventStreamObservable = sepia::make_eventStreamObservable(
     [](sepia::Event event) {
         // do something with event
