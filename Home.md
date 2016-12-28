@@ -9,18 +9,12 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[sepia::make_unique]]
 - [[Types]]
 - [[Exceptions]]
-- [[Observable]]
-- [[sepia::Log]]
 - [[sepia::Split]]
-- [[sepia::LogObservable]]
-- [[sepia::CircularFifo]]
+- [[sepia::EventStreamWriter]]
+- [[sepia::EventStreamObservable]]
 - [[sepia::Camera]]
 - [[Parameters]]
 
 The following pages contain the Opal Kelly Atis Sepia documentation, meant for advanced users looking for specific information. Not that the header [&lt;opalKellyAtisSepia.hpp&gt;](../blob/master/source/opalKellyAtisSepia.hpp) includes the header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
-- [[opalKellyAtisSepia::Compress]]
-- [[opalKellyAtisSepia::Expand]]
-- [[opalKellyAtisSepia::Log]]
-- [[opalKellyAtisSepia::SpecialisedLogObservable]]
 - [[opalKellyAtisSepia::Camera]]
