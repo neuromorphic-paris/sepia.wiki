@@ -5,7 +5,7 @@ In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 ```cpp
 namespace sepia {
 
-    /// SpecialisedCamera represents a template-specialised generic event-based camera.
+    /// SpecialisedCamera is an abstract event-based camera.
     template <typename EventType, typename HandleEvent, typename HandleException>
     class SpecialisedCamera {
         public:
