@@ -111,6 +111,8 @@ The following exceptions can be given as `std::exception_ptr` to the function `h
 The following exceptions can be throw by `sepia::make_eventStreamObservable`:
   - `UnreadableFile` (inherits `std::runtime_error`): the given file does not exist or cannot be read.
   - `WrongSignature` (inherits `std::runtime_error`): the given file does not have the correct format.
+  - `UnsupportedVersion` (inherits `std::runtime_error`): the given file does not use a supported version.
+  - `UnsupportedMode` (inherits `std::runtime_error`): the given file does not use a supported mode.
 
 ### Runtime exceptions
 
