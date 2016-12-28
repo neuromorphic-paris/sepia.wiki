@@ -66,6 +66,6 @@ auto eventStreamObservable = sepia::make_eventStreamObservable(
     [](std::exception_ptr exception) {
         // do something with exception
     },
-    "/Users/"
+    "/Users/Bob/Desktop/recording.es"
 );
 ```
