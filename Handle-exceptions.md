@@ -104,22 +104,22 @@ The following exceptions can be given as `std::exception_ptr` to the function `h
   - `DeviceDisconnected` (inherits `std::runtime_error`): the camera was disconnected.
   - `std::runtime_error`: the camera's FIFO or the computer's FIFO overflew. The associated message gives details on which caused the error.
 
-## Log observable exceptions
+## Event stream observable exceptions
 
 ### Constructor exceptions
 
-The following exceptions can be throw by `opalKellyAtisSepia::make_logObservable`:
+The following exceptions can be throw by `sepia::make_eventStreamObservable`:
   - `UnreadableFile` (inherits `std::runtime_error`): the given file does not exist or cannot be read.
   - `WrongSignature` (inherits `std::runtime_error`): the given file does not have the correct format.
 
 ### Runtime exceptions
 
-The following exceptions can be given as `std::exception_ptr` to the function `handleException` of `opalKellyAtisSepia::make_logObservable`:
-  - `EndOfFile` (inherits `std::runtime_error`): the *.oka* file end was reached (not thrown if `mustRestart` returned `true`).
+The following exceptions can be given as `std::exception_ptr` to the function `handleException` of `sepia::make_event streamObservable`:
+  - `EndOfFile` (inherits `std::runtime_error`): the *.es* file end was reached (not thrown if `mustRestart` returned `true`).
 
-## Log exceptions
+## Event stream writer exceptions
 
-The following exceptions can be thrown by `Log` when calling its function `start`:
+The following exceptions can be thrown by `sepia::EventStreamWriter` when calling its function `start`:
   - `UnwritableFile` (inherits `std::runtime_error`): the given file cannot be written.
   - `std::runtime_error`: the log was active when `start` was called.
 
