@@ -48,7 +48,7 @@ std::unique_ptr<sepia::EventStreamObservable> sepia::make_eventStreamObservable(
     HandleEvent handleEvent,
     HandleException handleException,
     std::string filename,
-    sepia::EventStreamObservable::Dispatch dispatch = sepia::LogObservable::Dispatch::synchronouslyAndSkipOffset,
+    sepia::EventStreamObservable::Dispatch dispatch = sepia::EventStreamObservable::Dispatch::synchronouslyAndSkipOffset,
     MustRestart mustRestart = []() -> bool {
         return false;
     }
