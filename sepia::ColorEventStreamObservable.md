@@ -1,6 +1,6 @@
 In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
-`sepia::SpecialisedColorEventStreamObservable` is a template-specialized event stream observable. It inherits `sepia::EventStreamObservable` (see 
+`sepia::SpecialisedColorEventStreamObservable` is a template-specialized event stream observable. It inherits `sepia::EventStreamObservable` (see [[sepia::EventStreamObservable]]).
 
 ```cpp
 namespace sepia {
