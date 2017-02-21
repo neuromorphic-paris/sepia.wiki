@@ -12,5 +12,7 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[sepia::Split]]
 - [[sepia::EventStreamWriter]]
 - [[sepia::EventStreamObservable]]
+- [[sepia::ColorEventStreamWriter]]
+- [[sepia::ColorEventStreamObservable]]
 - [[sepia::SpecialisedCamera]]
 - [[Parameters]]
