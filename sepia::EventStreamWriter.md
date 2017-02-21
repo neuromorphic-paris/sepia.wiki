@@ -10,6 +10,9 @@ namespace sepia {
         public:
             EventStreamWriter();
 
+            /// operator() handles an event.
+            virtual void operator()(Event event);
+
             /// open is a thread-safe method to start logging events to the given file.
             virtual void open(std::string filename);
 
