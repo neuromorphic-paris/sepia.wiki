@@ -34,9 +34,9 @@ namespace sepia {
     class SpecialisedEventStreamObservable : public EventStreamObservable {
         public:
             SpecialisedEventStreamObservable(
+                std::string filename,
                 HandleEvent handleEvent,
                 HandleException handleException,
-                std::string filename,
                 EventStreamObservable::Dispatch dispatch = EventStreamObservable::Dispatch::synchronouslyAndSkipOffset,
                 std::function<bool()> mustRestart =  = []() -> bool {
                     return false;
@@ -47,9 +47,9 @@ namespace sepia {
 }
 ```
 
+- `filename` is the target file path (absolute or relative to the compiled executable).
 - The statement `handleEvent(event)`, where `event` is a `sepia::Event`, must be valid.
 - The statement `handleException(exception)`, where `exception` is a `std::exception_ptr`, must be valid.
-- `filename` is the target file path (absolute or relative to the compiled executable).
 - `dispatch` specifies when the events are dispatched.
 - `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, the `EndOfFile` exception is thrown.
 - `chunkSize` is the number of bytes in each read chunk. Bytes are grouped for reading to increase performance.
