@@ -55,7 +55,7 @@ Constructor exceptions occur when the observable initialization failed: the came
 
 ```cpp
 try {
-    opalKellyAtisSepia::make_camera(handleEvent, handleException);
+    sepia::make_eventStreamObservable("", handleEvent, handleException);
 } catch (const std::runtime_error& exception) {
     // these lines are executed if the camera initialization failed
     // call exception.what() to get the error message
