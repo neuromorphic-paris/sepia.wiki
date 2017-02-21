@@ -13,7 +13,7 @@ namespace sepia {
                 std::string filename,
                 HandleEvent handleEvent,
                 HandleException handleException,
-                EventStreamObservable::Dispatch dispatch = EventStreamObservable::Dispatch::synchronouslyAndSkipOffset,
+                EventStreamObservable::Dispatch dispatch = EventStreamObservable::Dispatch::synchronouslyButSkipOffset,
                 std::function<bool()> mustRestart = []() -> bool {
                     return false;
                 },
