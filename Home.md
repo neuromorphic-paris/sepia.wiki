@@ -1,6 +1,5 @@
 The following pages contain user guides, recommended as a starting point to understand the library:
 
-- [[Advanced ATIS setup]]
 - [[Handle exceptions]]
 - [[Record and play an event stream]]
 
