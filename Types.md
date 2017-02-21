@@ -76,6 +76,7 @@ namespace sepia {
 
 ```cpp
 namespace sepia {
+
     /// ColorEvent represents the parameters of a color event.
     struct ColorEvent {
 
