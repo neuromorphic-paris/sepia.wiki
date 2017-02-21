@@ -10,9 +10,9 @@ namespace sepia {
     class SpecialisedColorEventStreamObservable : public EventStreamObservable {
         public:
             SpecialisedColorEventStreamObservable(
+                std::string filename,
                 HandleEvent handleEvent,
                 HandleException handleException,
-                std::string filename,
                 EventStreamObservable::Dispatch dispatch = EventStreamObservable::Dispatch::synchronouslyAndSkipOffset,
                 std::function<bool()> mustRestart = []() -> bool {
                     return false;
@@ -34,12 +34,12 @@ namespace sepia {
 
 ```cpp
 auto colorEventStreamObservable = sepia::make_colorEventStreamObservable(
+    "/Users/Bob/Desktop/recording.es",
     [](sepia::ColorEvent event) {
         // do something with event
     },
     [](std::exception_ptr exception) {
         // do something with exception
-    },
-    "/Users/Bob/Desktop/recording.es"
+    }
 );
 ```
