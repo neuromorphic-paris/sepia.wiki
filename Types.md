@@ -73,3 +73,30 @@ namespace sepia {
         bool isSecond;
     };
 }
+
+```cpp
+namespace sepia {
+    /// ColorEvent represents the parameters of a color event.
+    struct ColorEvent {
+
+        /// x represents the coordinate of the event on the sensor grid alongside the horizontal axis.
+        /// x is 0 on the left, and increases from left to right.
+        uint16_t x;
+
+        /// y represents the coordinate of the event on the sensor grid alongside the vertical axis.
+        /// y is 0 on the bottom, and increases bottom to top.
+        uint16_t y;
+
+        /// timestamp represents the event's timestamp.
+        uint64_t timestamp;
+
+        /// r represents the red component of the color.
+        uint8_t r;
+
+        /// g represents the green component of the color.
+        uint8_t g;
+
+        /// b represents the blue component of the color.
+        uint8_t b;
+    };
+}
