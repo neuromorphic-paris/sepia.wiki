@@ -5,13 +5,13 @@ The following pages contain user guides, recommended as a starting point to unde
 
 The following pages contain the documentation, meant for advanced users looking for specific information:
 
-- [[sepia::make_unique]]
+- [[make_unique]]
 - [[Types]]
 - [[Exceptions]]
-- [[sepia::Split]]
-- [[sepia::EventStreamWriter]]
-- [[sepia::EventStreamObservable]]
-- [[sepia::ColorEventStreamWriter]]
-- [[sepia::ColorEventStreamObservable]]
-- [[sepia::SpecialisedCamera]]
+- [[Split]]
+- [[EventStreamWriter]]
+- [[EventStreamObservable]]
+- [[ColorEventStreamWriter]]
+- [[ColorEventStreamObservable]]
+- [[SpecialisedCamera]]
 - [[Parameters]]
