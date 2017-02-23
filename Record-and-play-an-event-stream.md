@@ -12,7 +12,7 @@ Sepia uses [Event Stream](https://github.com/neuromorphic-paris/eventStream) fil
 
 ## Record an event stream
 
-To write an event stream file, you need to construct a `sepia::EventStreamWriter` object, and use it as an event handler. Pass a reference to the `sepia::EventStreamWriter` to your handlers cascade to be able to start and top it. Since template cannot deduce references, you need to explicitly specify the handler type (`sepia::EventStreamWriter&`) to the `make_` function.
+To write an Event Stream file, you need to construct a `sepia::EventStreamWriter` object, and use it as an event handler. Pass a reference to the `sepia::EventStreamWriter` to your handlers cascade to be able to start and top it. Since template cannot deduce references, you need to explicitly specify the handler type (`sepia::EventStreamWriter&`) to the `make_` function.
 
 As an example:
 
@@ -41,7 +41,7 @@ If you do not call `eventStreamWriter.close()`, it will be called for you when t
 
 ## Play an event stream
 
-The component to play an event stream behaves like a camera. `sepia::make_eventStreamObservable` has the following signature:
+`sepia::make_eventStreamObservable` has the following signature:
 
 ```cpp
 std::unique_ptr<sepia::EventStreamObservable> sepia::make_eventStreamObservable(
