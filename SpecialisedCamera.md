@@ -12,8 +12,8 @@ namespace sepia {
             SpecialisedCamera(
                 HandleEvent handleEvent,
                 HandleException handleException,
-                std::size_t fifoSize,
-                std::chrono::milliseconds sleepDuration
+                const std::size_t& fifoSize,
+                const std::chrono::milliseconds& sleepDuration
            );
     };
 }
