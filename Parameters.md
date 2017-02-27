@@ -246,7 +246,7 @@ namespace sepia {
 namespace sepia {
     class UnvalidatedParameter {
         public:
-            UnvalidatedParameter(std::string jsonFilename);
+            UnvalidatedParameter(const std::string& jsonFilename);
             UnvalidatedParameter(std::unique_ptr<Parameter> parameter);
 
             /// isString returns true if the object was constructed as a string.
