@@ -166,7 +166,7 @@ auto parameter = sepia::make_unique<sepia::ListParameter>(
 namespace sepia {
     class BooleanParameter : public Parameter {
         public:
-            BooleanParameter(bool value);
+            BooleanParameter(const bool& value);
     };
 }
 ```
@@ -182,7 +182,7 @@ namespace sepia {
 namespace sepia {
     class NumberParameter : public Parameter {
         public:
-            NumberParameter(double value, double minimum, double maximum, bool isInteger);
+            NumberParameter(const double& value, const double& minimum, const double& maximum, const bool& isInteger);
     };
 }
 ```
@@ -200,7 +200,7 @@ namespace sepia {
 namespace sepia {
     class CharParameter : public NumberParameter {
         public:
-            CharParameter(double value);
+            CharParameter(const double& value);
     };
 }
 ```
@@ -215,7 +215,7 @@ namespace sepia {
 namespace sepia {
     class StringParameter : public Parameter {
         public:
-            StringParameter(std::string value);
+            StringParameter(const std::string& value);
     };
 }
 ```
@@ -230,7 +230,7 @@ namespace sepia {
 namespace sepia {
     class EnumParameter : public StringParameter {
         public:
-            EnumParameter(std::string value, std::unordered_set<std::string> availableValues);
+            EnumParameter(const std::string& value, const std::unordered_set<std::string>& availableValues);
     };
 }
 ```
