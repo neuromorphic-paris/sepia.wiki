@@ -34,14 +34,14 @@ namespace sepia {
     class SpecialisedEventStreamObservable : public EventStreamObservable {
         public:
             SpecialisedEventStreamObservable(
-                std::string filename,
+                const std::string& filename,
                 HandleEvent handleEvent,
                 HandleException handleException,
                 EventStreamObservable::Dispatch dispatch = EventStreamObservable::Dispatch::synchronouslyButSkipOffset,
                 std::function<bool()> mustRestart =  = []() -> bool {
                     return false;
                 },
-                std::size_t chunkSize = 1 << 10
+                const std::size_t& chunkSize = 1 << 10
             );
     };
 }
