@@ -14,7 +14,7 @@ namespace sepia {
             virtual void operator()(Event event);
 
             /// open is a thread-safe method to start logging events to the given file.
-            virtual void open(std::string filename);
+            virtual void open(const std::string& filename);
 
             /// close is a thread-safe method to stop logging the events and close the file.
             virtual void close();
