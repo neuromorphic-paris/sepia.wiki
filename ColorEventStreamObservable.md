@@ -14,9 +14,7 @@ namespace sepia {
                 HandleEvent handleEvent,
                 HandleException handleException,
                 EventStreamObservable::Dispatch dispatch = EventStreamObservable::Dispatch::synchronouslyButSkipOffset,
-                std::function<bool()> mustRestart = []() -> bool {
-                    return false;
-                },
+                std::function<bool()> mustRestart = falseFunction,
                 std::size_t chunkSize = 1 << 10
             );
     };
@@ -27,7 +25,7 @@ namespace sepia {
 - The statement `handleException(exception)`, where `exception` is a `std::exception_ptr`, must be valid.
 - `filename` is the target file path (absolute or relative to the compiled executable).
 - `dispatch` specifies when the events are dispatched.
-- `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. `expand` is reset. Otherwise, the `EndOfFile` exception is thrown.
+- `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. Otherwise, the `EndOfFile` exception is thrown.
 - `chunkSize` is the number of bytes in each read chunk. Bytes are grouped for reading to increase performance.
 
 `sepia::make_colorEventStreamObservable` can be used to create an event stream observable from functors.
