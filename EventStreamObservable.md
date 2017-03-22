@@ -56,12 +56,12 @@ namespace sepia {
 
 ```cpp
 auto eventStreamObservable = sepia::make_eventStreamObservable(
+    "/Users/Bob/Desktop/recording.es",
     [](sepia::Event event) {
         // do something with event
     },
     [](std::exception_ptr exception) {
         // do something with exception
-    },
-    "/Users/Bob/Desktop/recording.es"
+    }
 );
 ```
