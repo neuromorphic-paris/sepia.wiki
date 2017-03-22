@@ -6,6 +6,7 @@ In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
 ```cpp
 namespace sepia {
+
     /// falseFunction is a function returning false.
     bool falseFunction();
 }
