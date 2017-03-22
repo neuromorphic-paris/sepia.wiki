@@ -6,6 +6,7 @@ The following pages contain user guides that are recommended as a starting point
 The following pages contain documentation meant for advanced users looking for specific information:
 
 - [[make_unique]]
+- [[falseFunction]]
 - [[Types]]
 - [[Exceptions]]
 - [[Split]]
