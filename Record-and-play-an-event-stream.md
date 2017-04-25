@@ -41,21 +41,23 @@ If you do not call `eventStreamWriter.close()`, it will be called for you when t
 
 ## Play an event stream
 
-`sepia::make_eventStreamObservable` has the following signature:
+`sepia::make_atisEventStreamObservable` has the following signature:
 
 ```cpp
-std::unique_ptr<sepia::EventStreamObservable> sepia::make_eventStreamObservable(
+std::unique_ptr<sepia::EventStreamObservable> sepia::make_atisEventStreamObservable(
+    std::string filename,
     HandleEvent handleEvent,
     HandleException handleException,
-    std::string filename,
-    sepia::EventStreamObservable::Dispatch dispatch = sepia::EventStreamObservable::Dispatch::synchronouslyAndSkipOffset,
-    MustRestart mustRestart = falseFunction
+    MustRestart mustRestart = falseFunction,
+sepia::EventStreamObservable::Dispatch dispatch = sepia::EventStreamObservable::Dispatch::synchronouslyAndSkipOffset
+    
 );
 ```
 
-- `handleEvent` is any object for which the expression `handleEvent(sepia::Event event)` is correct.
-- `handleException` is any object for which the expression `handleException(std::exception_ptr exception)` is correct.
-- `filename` is the target *.oka* file path.
+- `filename` is the target *.es* file path.
+- `handleEvent` is any object for which the expression `handleEvent(atisEvent)`, where atisEvent is a sepia::AtisEvent, is correct.
+- `handleException` is any object for which the expression `handleException(exception)`, where exception is a std::exception_ptr, is correct.
+- `mustRestart` is any object for which the expression `mustRestart()` is correct and returns a boolean.
 - `dispatch` specifies when the events are dispatched. Since the events' timestamps' time reference is the time the camera was switched on, if the recording started ten seconds after the initial timestamp, then the first event will be dispatched ten seconds after the playback started. This can be very annoying. `dispatch` provides three ways to circumvent this issue:
 
   - `sepia::EventStreamObservable::Dispatch::synchronouslyAndSkipOffset` will immediately dispatch the first event. The following events will be dispatched in real-time (waiting for the computer's clock).
