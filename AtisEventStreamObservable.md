@@ -41,3 +41,25 @@ auto atisEventStreamObservable = sepia::make_atisEventStreamObservable(
     }
 );
 ```
+
+`sepia::AtisEventStreamObservable` uses `sepia::HandleAtisByte` to decode bytes.
+
+```cpp
+namespace sepia {
+
+    /// HandleAtisByte implements the event stream state machine for ATIS events.
+    class HandleAtisByte {
+        public:
+            HandleAtisByte();
+
+            /// operator() handles a byte.
+            virtual bool operator()(uint8_t byte, AtisEvent& atisEvent);
+
+            /// reset initialises the state machine.
+            virtual void reset();
+    };
+}
+```
+
+- `byte` is a byte read from an Event Stream file.
+- `atisEvent` is a reference to the event to which the next decoded values should be written. `operator()` returns `true` if the byte completed the event.
