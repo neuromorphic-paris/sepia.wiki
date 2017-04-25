@@ -1,6 +1,6 @@
 ## Table of contents
 
-1. [File format](#file-foramt)
+1. [File format](#file-foramt) 
 2. [Record an event stream](#record-an-event-stream)
 3. [Play an event stream](#play-an-event-stream)
 
@@ -12,29 +12,29 @@ Sepia uses [Event Stream](https://github.com/neuromorphic-paris/eventStream) fil
 
 ## Record an event stream
 
-To write an Event Stream file, you need to construct a `sepia::EventStreamWriter` object, and use it as an event handler. Pass a reference to the `sepia::EventStreamWriter` to your handlers cascade to be able to start and top it. Since template cannot deduce references, you need to explicitly specify the handler type (`sepia::EventStreamWriter&`) to the `make_` function.
+To write an Event Stream file, you need to construct a `sepia::AtisEventStreamWriter` object, and use it as an event handler. Pass a reference to the `sepia::EventStreamWriter` to your handlers cascade to be able to start and top it.
 
 As an example:
 
 ```cpp
-sepia::EventStreamWriter eventStreamWriter; // create an eventStreamWriter
+sepia::AtisEventStreamWriter atisEventStreamWriter; // create an eventStreamWriter
 
 auto camera = opalKellyAtisSepia::make_camera(
     make_f(
-        make_g<sepia::eventStreamWriter&>(
-            eventStreamWriter
+        make_g(
+            std::ref(atisEventStreamWriter)
         )
     ),
     handleException()
 )
 
 // everything below can be safely called from an other thread
-eventStreamWriter.open("/Users/Bob/Desktop/recording.es"); // start writing to the file /Users/Bob/Desktop/recording.es
+atisEventStreamWriter.open("/Users/Bob/Desktop/recording.es"); // start writing to the file /Users/Bob/Desktop/recording.es
                                                            // a path relative to the executable can be used as well
-eventStreamWriter.close(); // stop logging
-eventStreamWriter.open("/Users/Bob/Desktop/recording-2.es"); // restart logging
-                                                              // writing to /Users/Bob/Desktop/recording.es again
-                                                              // would erase the existing file
+atisEventStreamWriter.close(); // stop logging
+atisEventStreamWriter.open("/Users/Bob/Desktop/recording-2.es"); // restart logging
+                                                                // writing to /Users/Bob/Desktop/recording.es again
+                                                                // would erase the existing file
 ```
 
 If you do not call `eventStreamWriter.close()`, it will be called for you when the program ends. However, using *Control-C* may result in event loss. The events' timestamps' time reference (the timestamp `0`) is the time the camera was switched on. Therefore, it is possible to retrieve the time difference between two recordings (if the camera was not switched off or reset in-between).  
