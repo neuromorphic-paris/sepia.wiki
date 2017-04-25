@@ -49,7 +49,7 @@ std::unique_ptr<sepia::EventStreamObservable> sepia::make_atisEventStreamObserva
     HandleEvent handleEvent,
     HandleException handleException,
     MustRestart mustRestart = falseFunction,
-sepia::EventStreamObservable::Dispatch dispatch = sepia::EventStreamObservable::Dispatch::synchronouslyAndSkipOffset
+    sepia::EventStreamObservable::Dispatch dispatch = sepia::EventStreamObservable::Dispatch::synchronouslyAndSkipOffset
 );
 ```
 
