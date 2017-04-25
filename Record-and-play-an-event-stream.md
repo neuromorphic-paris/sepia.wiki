@@ -30,11 +30,11 @@ auto camera = opalKellyAtisSepia::make_camera(
 
 // everything below can be safely called from an other thread
 atisEventStreamWriter.open("/Users/Bob/Desktop/recording.es"); // start writing to the file /Users/Bob/Desktop/recording.es
-                                                           // a path relative to the executable can be used as well
+                                                               // a path relative to the executable can be used as well
 atisEventStreamWriter.close(); // stop logging
 atisEventStreamWriter.open("/Users/Bob/Desktop/recording-2.es"); // restart logging
-                                                                // writing to /Users/Bob/Desktop/recording.es again
-                                                                // would erase the existing file
+                                                                 // writing to /Users/Bob/Desktop/recording.es again
+                                                                 // would erase the existing file
 ```
 
 If you do not call `eventStreamWriter.close()`, it will be called for you when the program ends. However, using *Control-C* may result in event loss. The events' timestamps' time reference (the timestamp `0`) is the time the camera was switched on. Therefore, it is possible to retrieve the time difference between two recordings (if the camera was not switched off or reset in-between).  
