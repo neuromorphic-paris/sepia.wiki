@@ -41,3 +41,22 @@ auto dvsEventStreamObservable = sepia::make_dvsEventStreamObservable(
     }
 );
 ```
+
+`sepia::DvsEventStreamObservable` uses `sepia::HandleDvsByte` to decode bytes.
+
+```cpp
+namespace sepia {
+
+    /// HandleDvsByte implements the event stream state machine for DVS events.
+    class HandleDvsByte {
+        public:
+            HandleDvsByte();
+
+            /// operator() handles a byte.
+            virtual bool operator()(uint8_t byte, DvsEvent& dvsEvent);
+
+            /// reset initialises the state machine.
+            virtual void reset();
+    };
+}
+```
