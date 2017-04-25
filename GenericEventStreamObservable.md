@@ -41,3 +41,25 @@ auto genericEventStreamObservable = sepia::make_genericEventStreamObservable(
     }
 );
 ```
+
+`sepia::GenericEventStreamObservable` uses `sepia::HandleGenericByte` to decode bytes.
+
+```cpp
+namespace sepia {
+
+    /// HandleGenericByte implements the event stream state machine for generic events.
+    class HandleGenericByte {
+        public:
+            HandleGenericByte();
+
+            /// operator() handles a byte.
+            virtual bool operator()(uint8_t byte, GenericEvent& genericEvent);
+
+            /// reset initialises the state machine.
+            virtual void reset();
+    };
+}
+```
+
+- `byte` is a byte read from an Event Stream file.
+- `genericEvent` is a reference to the event to which the next decoded values should be written. `operator()` returns `true` if the byte completed the event.
