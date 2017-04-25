@@ -1,39 +1,12 @@
 In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
-Sepia defines three structures:
+Sepia defines the following structures:
 
 ```cpp
 namespace sepia {
 
-    /// Event represents the parameters of a change detection or an exposure measurement.
-    struct Event {
-
-        /// x represents the coordinate of the event on the sensor grid alongside the horizontal axis.
-        /// x is 0 on the left, and increases from left to right.
-        uint16_t x;
-
-        /// y represents the coordinate of the event on the sensor grid alongside the vertical axis.
-        /// y is 0 on the bottom, and increases bottom to top.
-        uint16_t y;
-
-        /// timestamp represents the event's timestamp.
-        int64_t timestamp;
-
-        /// isThresholdCrossing is false if the event is a change detection, and true if it is a threshold crossing.
-        bool isThresholdCrossing;
-
-        /// change detection: polarity is false if the light is decreasing.
-        /// exposure measurement: polarity is false for a first threshold crossing.
-        bool polarity;
-    };
-}
-```
-
-```cpp
-namespace sepia {
-
-    /// ChangeDetection represents the parameters of a change detection.
-    struct ChangeDetection {
+    /// DvsEvent represents the parameters of a change detection.
+    struct DvsEvent {
 
         /// x represents the coordinate of the event on the sensor grid alongside the horizontal axis.
         /// x is 0 on the left, and increases from left to right.
@@ -44,10 +17,37 @@ namespace sepia {
         uint16_t y;
 
         /// timestamp represents the event's timestamp.
-        int64_t timestamp;
+        uint64_t timestamp;
 
         /// isIncrease is false if the light is decreasing.
         bool isIncrease;
+    };
+}
+```
+
+```cpp
+namespace sepia {
+
+    /// AtisEvent represents the parameters of a change detection or an exposure measurement.
+    struct AtisEvent {
+
+        /// x represents the coordinate of the event on the sensor grid alongside the horizontal axis.
+        /// x is 0 on the left, and increases from left to right.
+        uint16_t x;
+
+        /// y represents the coordinate of the event on the sensor grid alongside the vertical axis.
+        /// y is 0 on the bottom, and increases bottom to top.
+        uint16_t y;
+
+        /// timestamp represents the event's timestamp.
+        uint64_t timestamp;
+
+        /// isThresholdCrossing is false if the event is a change detection, and true if it is a threshold crossing.
+        bool isThresholdCrossing;
+
+        /// change detection: polarity is false if the light is decreasing.
+        /// exposure measurement: polarity is false for a first threshold crossing.
+        bool polarity;
     };
 }
 ```
@@ -73,6 +73,7 @@ namespace sepia {
         bool isSecond;
     };
 }
+```
 
 ```cpp
 namespace sepia {
@@ -101,3 +102,21 @@ namespace sepia {
         uint8_t b;
     };
 }
+```
+
+```cpp
+namespace sepia {
+
+    /// GenericEvent represents the parameters of a generic event.
+    struct GenericEvent {
+
+        /// timestamp represents the event's timestamp.
+        uint64_t timestamp;
+
+        /// data represents untagged data associated with the event.
+        uint64_t data;
+
+        /// extraBit is an extra data bit associated with the event.
+        bool extraBit;
+    };
+```
