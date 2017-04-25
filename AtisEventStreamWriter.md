@@ -8,7 +8,7 @@ namespace sepia {
     /// AtisEventStreamWriter writes events to an Event Stream file.
     class AtisEventStreamWriter {
         public:
-            EventStreamWriter();
+            AtisEventStreamWriter();
 
             /// operator() handles an event.
             virtual void operator()(AtisEvent atisEvent);
@@ -21,3 +21,7 @@ namespace sepia {
     };
 }
 ```
+
+- `atisEvent` is the event to be saved on disk.
+- `filename` is the absolute path to the file where the events must be saved. It can also be a path relative to the compiled executable.
+
