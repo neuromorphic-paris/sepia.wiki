@@ -1,6 +1,6 @@
 In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
-`sepia::ColorEventStreamWriter` encodes and writes the given color events to a file.
+`sepia::ColorEventStreamWriter` encodes and writes the given events to a file.
 
 ```cpp
 namespace sepia {
@@ -21,3 +21,6 @@ namespace sepia {
     };
 }
 ```
+
+- `colorEvent` is the event to be saved on disk.
+- `filename` is the absolute path to the file where the events must be saved. It can also be a path relative to the compiled executable.
