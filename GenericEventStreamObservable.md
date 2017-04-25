@@ -22,7 +22,7 @@ namespace sepia {
 ```
 
 - `filename` is the target file path (absolute or relative to the compiled executable).
-- The statement `handleEvent(genericEvent)`, where `atisEvent` is a `sepia::GenericEvent`, must be valid.
+- The statement `handleEvent(genericEvent)`, where `genericEvent` is a `sepia::GenericEvent`, must be valid.
 - The statement `handleException(exception)`, where `exception` is a `std::exception_ptr`, must be valid.
 - The statement `mustRestart()` must be valid and return a boolean. If this boolean is `true`, the event reader rolls back to the file beginning and starts generating events again. Otherwise, the `sepia::EndOfFile` exception is thrown.
 - `dispatch` specifies when the events are dispatched.
@@ -31,10 +31,10 @@ namespace sepia {
 `sepia::make_genericEventStreamObservable` can be used to create an event stream observable from functors.
 
 ```cpp
-auto atisEventStreamObservable = sepia::make_genericEventStreamObservable(
+auto genericEventStreamObservable = sepia::make_genericEventStreamObservable(
     "/Users/Bob/Desktop/recording.es",
     [](sepia::GenericEvent genericEvent) {
-        // do something with atisEvent
+        // do something with genericEvent
     },
     [](std::exception_ptr exception) {
         // do something with exception
