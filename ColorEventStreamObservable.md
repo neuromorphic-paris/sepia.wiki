@@ -41,3 +41,25 @@ auto colorEventStreamObservable = sepia::make_colorEventStreamObservable(
     }
 );
 ```
+
+`sepia::DvsEventStreamObservable` uses `sepia::HandleColorByte` to decode bytes.
+
+```cpp
+namespace sepia {
+
+    /// HandleColorByte implements the event stream state machine for DVS events.
+    class HandleColorByte {
+        public:
+            HandleColorByte();
+
+            /// operator() handles a byte.
+            virtual bool operator()(uint8_t byte, ColorEvent& colorEvent);
+
+            /// reset initialises the state machine.
+            virtual void reset();
+    };
+}
+```
+
+- `byte` is a byte read from an Event Stream file.
+- `colorEvent` is a reference to the event to which the next decoded values should be written. `operator()` returns `true` if the byte completed the event.
