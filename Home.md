@@ -10,6 +10,7 @@ The following pages contain documentation meant for advanced users looking for s
 - [[Types]]
 - [[Exceptions]]
 - [[Split]]
+- [[EventStreamObservable]]
 - [[DvsEventStreamWriter]]
 - [[DvsEventStreamObservable]]
 - [[AtisEventStreamWriter]]
