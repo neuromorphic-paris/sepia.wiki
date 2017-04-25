@@ -1,38 +1,40 @@
-`sepia::SpecialisedEventStreamObservable` is a template-specialized event stream observable.
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+
+`sepia::AtisEventStreamObservable` is a template-specialised EventStreamObservable for ATIS events.
 
 ```cpp
 namespace sepia {
 
-    /// SpecialisedEventStreamObservable represents a template-specialised Event Stream observable.
-    template <typename HandleEvent, typename HandleException>
-    class SpecialisedEventStreamObservable : public EventStreamObservable {
+    /// AtisEventStreamObservable is a template-specialised EventStreamObservable for ATIS events.
+    template <typename HandleEvent, typename HandleException, typename MustRestart>
+    class AtisEventStreamObservable : public EventStreamObservable {
         public:
-            SpecialisedEventStreamObservable(
+            AtisEventStreamObservable(
                 const std::string& filename,
                 HandleEvent handleEvent,
                 HandleException handleException,
-                EventStreamObservable::Dispatch dispatch = EventStreamObservable::Dispatch::synchronouslyButSkipOffset,
-                std::function<bool()> mustRestart = falseFunction,
-                const std::size_t& chunkSize = 1 << 10
+                MustRestart mustRestart,
+                EventStreamObservable::Dispatch dispatch,
+                const std::size_t& chunkSize
             );
     };
 }
 ```
 
 - `filename` is the target file path (absolute or relative to the compiled executable).
-- The statement `handleEvent(event)`, where `event` is a `sepia::Event`, must be valid.
+- The statement `handleEvent(atisEvent)`, where `atisEvent` is a `sepia::AtisEvent`, must be valid.
 - The statement `handleException(exception)`, where `exception` is a `std::exception_ptr`, must be valid.
+- The statement `mustRestart()` must be valid and return a boolean. If this boolean is `true`, the event reader rolls back to the file beginning and starts generating events again. Otherwise, the `sepia::EndOfFile` exception is thrown.
 - `dispatch` specifies when the events are dispatched.
-- `mustRestart` is a function called when the end of the file is reached. If this function returns `true`, the event reader rolls back to the file beginning and starts generating events again. Otherwise, the `EndOfFile` exception is thrown.
 - `chunkSize` is the number of bytes in each read chunk. Bytes are grouped for reading to increase performance.
 
-`sepia::make_eventStreamObservable` can be used to create an event stream observable from functors.
+`sepia::make_atisEventStreamObservable` can be used to create an event stream observable from functors.
 
 ```cpp
-auto eventStreamObservable = sepia::make_eventStreamObservable(
+auto atisEventStreamObservable = sepia::make_atisEventStreamObservable(
     "/Users/Bob/Desktop/recording.es",
-    [](sepia::Event event) {
-        // do something with event
+    [](sepia::AtisEvent atisEvent) {
+        // do something with atisEvent
     },
     [](std::exception_ptr exception) {
         // do something with exception
