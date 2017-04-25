@@ -60,3 +60,6 @@ namespace sepia {
     };
 }
 ```
+
+- `byte` is a byte read from an Event Stream file.
+- `dvsEvent` is a reference to the event to which the next decoded values should be written. `operator()` returns `true` if the byte completed the event.
