@@ -13,13 +13,36 @@ namespace sepia {
 }
 ```
 
-Sepia defines the following structures:
+The `header` structure contains the parameters stored in an Event Stream file header:
+```cpp
+namespace sepia {
+    /// header bundles an event stream's header parameters.
+    struct header {
+        std::array<uint8_t, 3> version;
+        type event_stream_type;
+        uint16_t width;
+        uint16_t height;
+    };
+```
+
+Sepia defines the following event types:
 
 ```cpp
 namespace sepia {
 
-    /// DvsEvent represents the parameters of a change detection.
-    struct DvsEvent {
+    /// generic_event represents the parameters of a generic event.
+    struct generic_event {
+        /// t represents the event's timestamp.
+        uint64_t t;
+
+        /// bytes stores the data payload associated with the event.
+        std::vector<uint8_t> bytes;
+    };
+
+    /// dvs_event represents the parameters of a change detection.
+    struct dvs_event {
+        /// t represents the event's timestamp.
+        uint64_t t;
 
         /// x represents the coordinate of the event on the sensor grid alongside the horizontal axis.
         /// x is 0 on the left, and increases from left to right.
@@ -29,20 +52,14 @@ namespace sepia {
         /// y is 0 on the bottom, and increases from bottom to top.
         uint16_t y;
 
-        /// timestamp represents the event's timestamp.
-        uint64_t timestamp;
-
-        /// isIncrease is false if the light is decreasing.
-        bool isIncrease;
+        /// is_increase is false if the light is decreasing.
+        bool is_increase;
     };
-}
-```
 
-```cpp
-namespace sepia {
-
-    /// AtisEvent represents the parameters of a change detection or an exposure measurement.
-    struct AtisEvent {
+    /// atis_event represents the parameters of a change detection or an exposure measurement.
+    struct atis_event {
+        /// t represents the event's timestamp.
+        uint64_t t;
 
         /// x represents the coordinate of the event on the sensor grid alongside the horizontal axis.
         /// x is 0 on the left, and increases from left to right.
@@ -52,47 +69,18 @@ namespace sepia {
         /// y is 0 on the bottom, and increases bottom to top.
         uint16_t y;
 
-        /// timestamp represents the event's timestamp.
-        uint64_t timestamp;
-
-        /// isThresholdCrossing is false if the event is a change detection, and true if it is a threshold crossing.
-        bool isThresholdCrossing;
+        /// is_threshold_crossing is false if the event is a change detection, and true if it is a threshold crossing.
+        bool is_threshold_crossing;
 
         /// change detection: polarity is false if the light is decreasing.
         /// exposure measurement: polarity is false for a first threshold crossing.
         bool polarity;
     };
-}
-```
 
-```cpp
-namespace sepia {
-
-    /// ThresholdCrossing represent the parameters of a threshold crossing.
-    struct ThresholdCrossing {
-
-        /// x represents the coordinate of the event on the sensor grid alongside the horizontal axis.
-        /// x is 0 on the left, and increases from left to right.
-        uint16_t x;
-
-        /// y represents the coordinate of the event on the sensor grid alongside the vertical axis.
-        /// y is 0 on the bottom, and increases from bottom to top.
-        uint16_t y;
-
-        /// timestamp represents the event's timestamp.
-        int64_t timestamp;
-
-        /// isSecond is false if the event is a first threshold crossing.
-        bool isSecond;
-    };
-}
-```
-
-```cpp
-namespace sepia {
-
-    /// ColorEvent represents the parameters of a color event.
-    struct ColorEvent {
+    /// color_event represents the parameters of a color event.
+    struct color_event {
+        /// t represents the event's timestamp.
+        uint64_t t;
 
         /// x represents the coordinate of the event on the sensor grid alongside the horizontal axis.
         /// x is 0 on the left, and increases from left to right.
@@ -101,9 +89,6 @@ namespace sepia {
         /// y represents the coordinate of the event on the sensor grid alongside the vertical axis.
         /// y is 0 on the bottom, and increases bottom to top.
         uint16_t y;
-
-        /// timestamp represents the event's timestamp.
-        uint64_t timestamp;
 
         /// r represents the red component of the color.
         uint8_t r;
@@ -114,22 +99,37 @@ namespace sepia {
         /// b represents the blue component of the color.
         uint8_t b;
     };
-}
-```
 
-```cpp
-namespace sepia {
+    /// simple_event represents the parameters of a specialized DVS event.
+    struct simple_event {
+        /// t represents the event's timestamp.
+        uint64_t t;
 
-    /// GenericEvent represents the parameters of a generic event.
-    struct GenericEvent {
+        /// x represents the coordinate of the event on the sensor grid alongside the horizontal axis.
+        /// x is 0 on the left, and increases from left to right.
+        uint16_t x;
 
-        /// timestamp represents the event's timestamp.
-        uint64_t timestamp;
+        /// y represents the coordinate of the event on the sensor grid alongside the vertical axis.
+        /// y is 0 on the bottom, and increases from bottom to top.
+        uint16_t y;
+    };
 
-        /// data represents untagged data associated with the event.
-        uint64_t data;
+    /// threshold_crossing represents the parameters of a specialized ATIS event.
+    struct threshold_crossing {
+        /// t represents the event's timestamp.
+        uint64_t t;
 
-        /// extraBit is an extra data bit associated with the event.
-        bool extraBit;
+        /// x represents the coordinate of the event on the sensor grid alongside the horizontal axis.
+        /// x is 0 on the left, and increases from left to right.
+        uint16_t x;
+
+        /// y represents the coordinate of the event on the sensor grid alongside the vertical axis.
+        /// y is 0 on the bottom, and increases from bottom to top.
+        uint16_t y;
+
+        /// is_second is false if the event is a first threshold crossing.
+        bool is_second;
     };
 ```
+
+
