@@ -3,19 +3,19 @@ In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 Sepia provides several classes to parse and validate JSON parameter files. These classes are organized as follows:
 
 [sepia::parameter](#sepiaparameter) is an abstract class inherited by: 
-  - [sepia::object_parameter](#sepiaobjectparameter) represents a JSON object
-  - [sepia::ListParameter](#sepialistparameter) represents a JSON list
-  - [sepia::BooleanParameter](#sepiabooleanparameter) represents a JSON boolean
-  - [sepia::NumberParameter](#sepianumberparameter) represents a JSON number, inherited by:
-    - [sepia::CharParameter](#sepiacharparameter) represents a JSON number in the range `[0, 255]`
-  - [sepia::StringParameter](#sepiastringparameter) represents a JSON string, inherited by:
-    - [sepia::EnumParameter](#sepiaenumparameter) represents a JSON string with discrete valid values
+  - [sepia::object_parameter](#sepiaobject_parameter) represents a JSON object
+  - [sepia::list_parameter](#sepialist_parameter) represents a JSON list
+  - [sepia::boolean_parameter](#sepiaboolean_parameter) represents a JSON boolean
+  - [sepia::number_parameter](#sepianumber_parameter) represents a JSON number, inherited by:
+  - [sepia::char_parameter](#sepiachar_parameter) represents a JSON number in the range `[0, 255]`
+  - [sepia::string_parameter](#sepiastring_parameter) represents a JSON string, inherited by:
+  - [sepia::enum_parameter](#sepiaenum_parameter) represents a JSON string with discrete valid values
 
-[sepia::UnvalidatedParameter](#sepiaunvalidatedparameter) is a union-like class to represent either a JSON string to be validated or a parameter subset to be validated.
+[sepia::unvalidated_parameter](#sepiaunvalidated_parameter) is a union-like class to represent either a JSON stream to be validated or a parameter subset to be validated.
 
-## sepia::Parameter
+## sepia::parameter
 
-`sepia::Parameter` is defined as follows:
+`sepia::parameter` is defined as follows:
 
 ```cpp
 namespace sepia {
