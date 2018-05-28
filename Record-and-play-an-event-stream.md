@@ -45,6 +45,14 @@ const auto filename = sepia::join({
 ```
 `filename` is resolved to */absolute/path/to/project/resources/examples/dvs.es*. The compiled program can be run from any location and properly resolve the path, without an explicit absolute path. However, the program must be compiled again if the *project* directory is moved to another location.
 
+In order to write the events to an in-memory string, the function `sepia::write_to_reference<type>` can be used:
+```cpp
+std::stringstream stream;
+sepia::write_to_reference<sepia::type::dvs> write(stream, 320, 240);
+write({1000, 100, 100, true});
+// stream.str() contains the encoded event
+```
+
 ## Play an event stream
 
 `sepia::make_observable<type>` calls its delegate whenever an event is available:
