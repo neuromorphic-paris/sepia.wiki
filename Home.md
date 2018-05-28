@@ -7,7 +7,7 @@ The following pages contain documentation meant for advanced users looking for s
 
 - [[make_unique]]
 - [[falseFunction]]
-- [[Types]]
+- [[types]]
 - [[Exceptions]]
 - [[Split]]
 - [[EventStreamObservable]]
