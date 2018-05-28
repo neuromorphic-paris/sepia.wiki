@@ -25,6 +25,17 @@ namespace sepia {
     };
 ```
 
+The `sepia::dispatch` enumeration defines when events are dispatched by an observable. See [[observable]] for details.
+```cpp
+namespace sepia {
+    /// dispatch specifies when the events are dispatched by an observable.
+    enum class dispatch {
+        synchronously_but_skip_offset,
+        synchronously,
+        as_fast_as_possible,
+    };
+}
+
 Sepia defines the following event types:
 
 ```cpp
@@ -131,5 +142,4 @@ namespace sepia {
         bool is_second;
     };
 ```
-
 
