@@ -8,11 +8,11 @@
 
 ## File format
 
-Sepia uses [Event Stream](https://github.com/neuromorphic-paris/eventStream) files.
+Sepia uses [Event Stream](https://github.com/neuromorphic-paris/eventStream) files. The different event stream types are represented with the `sepia::type` enumeration.
 
 ## Record an event stream
 
-To write an Event Stream file, you need to construct a `sepia::AtisEventStreamWriter` object, and use it as an event handler. Pass a reference to the `sepia::EventStreamWriter` to your handlers cascade to be able to start and stop it.
+To write an Event Stream file, you need to construct a `sepia::write<type>` object, and use it as an event handler. `type` is 
 
 As an example:
 
