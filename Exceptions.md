@@ -77,5 +77,6 @@ namespace sepia {
         parameter_error(const std::string& what);
     };
 }
+```
 
 [[Handle exceptions]] details when, why and how these exceptions are thrown.
