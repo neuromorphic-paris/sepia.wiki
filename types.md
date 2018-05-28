@@ -13,7 +13,7 @@ namespace sepia {
 }
 ```
 
-The `header` structure contains the parameters stored in an Event Stream file header:
+The `sepia::header` structure contains the parameters stored in an Event Stream file header:
 ```cpp
 namespace sepia {
     /// header bundles an event stream's header parameters.
