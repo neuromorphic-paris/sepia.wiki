@@ -2,8 +2,8 @@ In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
 Sepia provides several classes to parse and validate JSON parameter files. These classes are organized as follows:
 
-[sepia::Parameter](#sepiaparameter) is an abstract class inherited by: 
-  - [sepia::ObjectParameter](#sepiaobjectparameter) represents a JSON object
+[sepia::parameter](#sepiaparameter) is an abstract class inherited by: 
+  - [sepia::object_parameter](#sepiaobjectparameter) represents a JSON object
   - [sepia::ListParameter](#sepialistparameter) represents a JSON list
   - [sepia::BooleanParameter](#sepiabooleanparameter) represents a JSON boolean
   - [sepia::NumberParameter](#sepianumberparameter) represents a JSON number, inherited by:
