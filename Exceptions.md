@@ -1,6 +1,6 @@
 In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
-Sepia defines the following exceptions:
+[[Handle exceptions]] details when, why and how exceptions are thrown. Sepia defines the following exceptions:
 
 ```cpp
 namespace sepia {
@@ -78,5 +78,3 @@ namespace sepia {
     };
 }
 ```
-
-[[Handle exceptions]] details when, why and how these exceptions are thrown.
