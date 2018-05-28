@@ -47,25 +47,22 @@ const auto filename = sepia::join({
 
 ## Play an event stream
 
-`sepia::make_atisEventStreamObservable` has the following signature:
-
+`sepia::make_observable<type>` calls its delegate whenever an event is available:
 ```cpp
-std::unique_ptr<sepia::EventStreamObservable> sepia::make_atisEventStreamObservable(
-    std::string filename,
-    HandleEvent handleEvent,
-    HandleException handleException,
-    MustRestart mustRestart = falseFunction,
-    sepia::EventStreamObservable::Dispatch dispatch = sepia::EventStreamObservable::Dispatch::synchronouslyButSkipOffset
-);
+auto observable = sepia::make_observable<sepia::dvs>(
+    sepia::filename_to_ifstream("/path/to/file"),
+    [](sepia::dvs_event dvs_event) {
+        // do something with dvs_event
+    },
+    [](std::exception_ptr exception) {
+        // do something when the stream is interrupted
+    });
 ```
 
-- `filename` is the target *.es* file path.
-- `handleEvent` is any object for which the expression `handleEvent(atisEvent)`, where atisEvent is a sepia::AtisEvent, is correct.
-- `handleException` is any object for which the expression `handleException(exception)`, where exception is a std::exception_ptr, is correct.
-- `mustRestart` is any object for which the expression `mustRestart()` is correct and returns a boolean.
-- `dispatch` specifies when the events are dispatched. Since the events' timestamps' time reference is the time the camera was switched on, if the recording started ten seconds after the initial timestamp, then the first event will be dispatched ten seconds after the playback started. This can be very annoying. `dispatch` provides three ways to circumvent this issue:
-
-  - `sepia::EventStreamObservable::Dispatch::synchronouslyButSkipOffset` will immediately dispatch the first event. The following events will be dispatched in real-time (waiting for the computer's clock).
-  - `sepia::EventStreamObservable::Dispatch::synchronously` will read the events in real-time (waiting for the computer's clock). As an example, if the first event's timestamp is `1e6`, the log observable will wait for one second before dispatching the first event.
-  - `sepia::EventStreamObservable::Dispatch::asFastAsPossible` will dispatch the events as fast as possible. The only limit is the time it takes to handle an event.
-- `mustRestart` is any object for which the expression `mustRestart()` is correct and returns a boolean. If `true` is returned, the player will loop to the beginning when the end of the file is reached.
+`sepia::make_observable<type>` has three optional parameters: `must_restart`, `dispatch` and `chunk_size`. 
+- `must_restart` is called when the end of the stream is reached, and must return `true` if the stream is to be restarted from the top. It defaults to a function returning `false`. 
+- `dispatch` specifies when the events are dispatched. Since the events' timestamps' time reference is the time the camera was switched on, if the recording started ten seconds after the initial timestamp, then the first event will be dispatched ten seconds after the playback started. Hence, `dispatch` provides three ways to handle time:
+  - `sepia::dispatch::synchronously_but_skip_offset` (the default value) immediately dispatches the first event. The following events will be dispatched in real-time (waiting for the computer's clock).
+  - `sepia::dispatch::synchronously` reads the events in real-time (waiting for the computer's clock). As an example, if the first event's timestamp is `1e6`, the observable will wait for one second before dispatching the first event.
+  - `sepia::dispatch::as_fast_as_possible` dispatches the events as fast as possible. The only limit is the time it takes to handle an event.
+- `chunk_size` sets the number of bytes read with each file access, and defaults to `1024`. The larger this value, the more memory is used. However, very small values tend to decrease performance.
