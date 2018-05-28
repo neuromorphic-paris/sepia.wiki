@@ -8,7 +8,7 @@
 
 ## File format
 
-Sepia uses [Event Stream](https://github.com/neuromorphic-paris/eventStream) files. The different event stream types are represented with the `sepia::type` enumeration (see [[types]]). The objects used to read or write Event Stream files are templated with this enumeration.
+Sepia uses [Event Stream](https://github.com/neuromorphic-paris/eventStream) files. The different event stream types are represented with the [type](types) enumeration. The objects used to read or write Event Stream files are templated with this enumeration.
 
 ## Record an event stream
 
