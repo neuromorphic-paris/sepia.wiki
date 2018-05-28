@@ -1,5 +1,18 @@
 In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
+The different Event Stream types are represented by the `sepia::type` enumeration, defined as:
+```
+namespace sepia {
+    /// type associates an Event Stream type name with its byte.
+    enum class type : uint8_t {
+        generic = 0,
+        dvs = 1,
+        atis = 2,
+        color = 4,
+    };
+}
+```
+
 Sepia defines the following structures:
 
 ```cpp
