@@ -1,4 +1,4 @@
-In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp)
+In header ["../third_party/sepia/source/sepia.hpp"](../blob/master/source/sepia.hpp)
 
 `sepia::capture_exception` stores an exception pointer and notifies a condition variable. It is used by [sepia::join_observable](observable).
 
