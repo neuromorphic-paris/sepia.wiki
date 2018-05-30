@@ -98,3 +98,24 @@ namespace sepia {
 
 - `byte` is the next byte to handle from the raw stream.
 - `event` is managed by the calling function, but its fields are set by `handle_byte::operator()`. If the given byte completes an event, the function returns `true`: the event is ready for dispatching.
+
+`sepia::join_observable` uses the `sepia::capture_exception` class internally to selectively re-throw exception pointers. This class has the signature:
+
+```cpp
+namespace sepia {
+    class capture_exception {
+        public:
+        capture_exception() = default;
+
+        /// operator() handles an exception.
+        virtual void operator()(std::exception_ptr exception)
+
+        /// wait blocks until the held exception is set.
+        virtual void wait();
+
+        /// rethrow_unless raises the internally held exception unless it matches one of the given types.
+        template <typename... Exceptions>
+        void rethrow_unless();
+    };
+}
+```
