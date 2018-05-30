@@ -4,12 +4,12 @@ Sepia provides several classes to parse and validate JSON parameter files. These
 
 [sepia::parameter](#sepiaparameter) is an abstract class inherited by: 
   - [sepia::object_parameter](#sepiaobject_parameter) represents a JSON object
-  - [sepia::list_parameter](#sepialist_parameter) represents a JSON list
+  - [sepia::array_parameter](#sepiaarray_parameter) represents a JSON array
   - [sepia::boolean_parameter](#sepiaboolean_parameter) represents a JSON boolean
   - [sepia::number_parameter](#sepianumber_parameter) represents a JSON number, inherited by:
-  - [sepia::char_parameter](#sepiachar_parameter) represents a JSON number in the range `[0, 255]`
+    - [sepia::char_parameter](#sepiachar_parameter) represents a JSON number in the range `[0, 255]`
   - [sepia::string_parameter](#sepiastring_parameter) represents a JSON string, inherited by:
-  - [sepia::enum_parameter](#sepiaenum_parameter) represents a JSON string with discrete valid values
+    - [sepia::enum_parameter](#sepiaenum_parameter) represents a JSON string with discrete valid values
 
 [sepia::unvalidated_parameter](#sepiaunvalidated_parameter) is a union-like class to represent either a JSON stream to be validated or a parameter subset to be validated.
 
@@ -19,59 +19,77 @@ Sepia provides several classes to parse and validate JSON parameter files. These
 
 ```cpp
 namespace sepia {
-    class Parameter {
+    /// parameter corresponds to a setting or a group of settings.
+    /// This class is used to validate the JSON parameters file, which is used to set the biases and other camera
+    /// parameters.
+    class parameter {
         public:
-            Parameter() = default;
+        parameter() = default;
 
-            /// getListParameter is used to retrieve a list parameter.
-            /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
-            /// An error is raised at runtime if the parameter is not a list.
-            virtual const ListParameter& getListParameter(const std::vector<std::string>& keys) const;
+        /// get_array_parameter is used to retrieve a list parameter.
+        /// It must be given a vector of strings which contains the parameter key (or keys for nested object
+        /// parameters). An error is raised at runtime if the parameter is not a list.
+        virtual const array_parameter& get_array_parameter(const std::vector<std::string>& keys = {}) const;
 
-            /// getBoolean is used to retrieve a boolean parameter.
-            /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
-            /// An error is raised at runtime if the parameter is not a boolean.
-            virtual bool getBoolean(const std::vector<std::string>& keys) const;
+        /// get_boolean is used to retrieve a boolean parameter.
+        /// It must be given a vector of strings which contains the parameter key (or keys for nested object
+        /// parameters). An error is raised at runtime if the parameter is not a boolean.
+        virtual bool get_boolean(const std::vector<std::string>& keys = {}) const;
 
-            /// getNumber is used to retrieve a numeric parameter.
-            /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
-            /// An error is raised at runtime if the parameter is not a number.
-            virtual double getNumber(const std::vector<std::string>& keys) const;
+        /// get_number is used to retrieve a numeric parameter.
+        /// It must be given a vector of strings which contains the parameter key (or keys for nested object
+        /// parameters). An error is raised at runtime if the parameter is not a number.
+        virtual double get_number(const std::vector<std::string>& keys = {}) const;
 
-            /// getString is used to retrieve a string parameter.
-            /// It must be given a vector of strings which contains the parameter key (or keys for nested object parameters).
-            /// An error is raised at runtime if the parameter is not a string.
-            virtual std::string getString(const std::vector<std::string>& keys) const;
+        /// get_string is used to retrieve a string parameter.
+        /// It must be given a vector of strings which contains the parameter key (or keys for nested object
+        /// parameters). An error is raised at runtime if the parameter is not a string.
+        virtual std::string get_string(const std::vector<std::string>& keys = {}) const;
 
-            /// load sets the parameter value from a string which contains JSON data.
-            /// The given data is validated in the process.
-            virtual void load(const std::string& jsonData);
+        /// parse sets the parameter value from a JSON stream owned by the caller.
+        /// The given data is validated in the process.
+        /// The stream must be reset afterwards to be used again:
+        ///     json_stream.clear();
+        ///     json_stream.seekg(0, std::istream::beg);
+        virtual void parse(std::istream& json_stream);
 
-            /// getListParameter is called by a parent parameter when accessing a list value.
-            virtual const ListParameter& getListParameter(
-                const std::vector<std::string>::const_iterator,
-                const std::vector<std::string>::const_iterator
-            ) const;
+        /// parse sets the parameter value from a JSON stream.
+        /// The given data is validated in the process.
+        virtual void parse(std::unique_ptr<std::istream> json_stream);
 
-            /// getBoolean is called by a parent parameter when accessing a boolean value.
-            virtual bool getBoolean(const std::vector<std::string>::const_iterator, const std::vector<std::string>::const_iterator) const;
+        /// load sets the parameter value from an other parameter.
+        /// The other parameter must a subset of this parameter, and is validated in the process.
+        virtual void load(const parameter& parameter) = 0;
 
-            /// getNumber is called by a parent parameter when accessing a numeric value.
-            virtual double getNumber(const std::vector<std::string>::const_iterator, const std::vector<std::string>::const_iterator) const;
+        /// parse_or_load sets the parameter value from an unvalidated_parameter.
+        virtual void parse_or_load(std::unique_ptr<sepia::unvalidated_parameter> unvalidated_parameter);
 
-            /// getString is called by a parent parameter when accessing a string value.
-            virtual std::string getString(const std::vector<std::string>::const_iterator, const std::vector<std::string>::const_iterator) const;
+        /// get_array_parameter is called by a parent parameter when accessing a list value.
+        virtual const array_parameter& get_array_parameter(
+            const std::vector<std::string>::const_iterator,
+            const std::vector<std::string>::const_iterator) const;
 
-            /// clone generates a copy of the parameter.
-            virtual std::unique_ptr<Parameter> clone() const = 0;
+        /// get_boolean is called by a parent parameter when accessing a boolean value.
+        virtual bool get_boolean(
+            const std::vector<std::string>::const_iterator,
+            const std::vector<std::string>::const_iterator) const;
 
-            /// load is called by a parent parameter when loading JSON data.
-            virtual std::string::const_iterator load(std::string::const_iterator begin, std::string::const_iterator fileEnd, uint32_t& line) = 0;
+        /// get_number is called by a parent parameter when accessing a numeric value.
+        virtual double get_number(
+            const std::vector<std::string>::const_iterator,
+            const std::vector<std::string>::const_iterator) const;
 
-            /// load sets the parameter value from an other parameter.
-            /// The other parameter must a subset of this parameter, and is validated in the process.
-            virtual void load(const Parameter& parameter) = 0;
+        /// get_string is called by a parent parameter when accessing a string value.
+        virtual std::string get_string(
+            const std::vector<std::string>::const_iterator,
+            const std::vector<std::string>::const_iterator) const;
 
+        /// clone generates a copy of the parameter.
+        virtual std::unique_ptr<parameter> clone() const = 0;
+
+        /// parse_with_counts is called by a parent parameter when loading JSON data.
+        virtual void
+        parse_with_counts(std::istream& json_stream, std::size_t& character_count, std::size_t& line_count) = 0;
     };
 }
 ```
