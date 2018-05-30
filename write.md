@@ -1,0 +1,15 @@
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+
+`sepia::write` converts and writes events to a byte stream. It has the following signature:
+```
+namespace sepia {
+    template <type event_stream_type>
+    class write {
+        public:
+        write(std::unique_ptr<std::ostream> event_stream, uint16_t width, uint16_t height);
+        write(std::unique_ptr<std::ostream> event_stream) // only available if event_stream_type is type::generic
+    };
+```
+
+- `event_stream` is the byte stream to write to.
+- `width` is used to specify the width in the Event Stream header. It is ignored if `event_stream_type` is 
