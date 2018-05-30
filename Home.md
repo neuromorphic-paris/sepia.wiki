@@ -13,5 +13,6 @@ The following pages contain documentation meant for advanced users looking for s
 - [[split]]
 - [[observable]]
 - [[write]]
+- [[read_header]]
 - [[specialized_camera]]
 - [[parameters]]
