@@ -1,4 +1,4 @@
-In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp)
 
 `sepia::dirname` is an implementation of UNIX's [dirname](https://en.wikipedia.org/wiki/Dirname). It has the following signature:
 ```cpp
