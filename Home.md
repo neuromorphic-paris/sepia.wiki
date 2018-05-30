@@ -5,7 +5,7 @@ The following pages contain user guides for specific tasks:
 
 The following pages contain documentation meant for advanced users looking for specific information:
 
-- [[event stream]]
+- [[version]]
 - [[make_unique]]
 - [[false_function]]
 - [[file utilities]]
