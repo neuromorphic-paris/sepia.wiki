@@ -26,3 +26,22 @@ namespace sepia {
   - `sepia::dispatch::synchronously_but_skip_offset` immediately dispatches the first event in the steam. The following events will be dispatched in real-time (waiting for the computer's clock) relatively to the first event.
   - `sepia::dispatch::synchronously` reads the events in real-time (waiting for the computer's clock). As an example, if the first event's timestamp is `1e6`, the observable will wait for one second before dispatching the first event.
   - `sepia::dispatch::as_fast_as_possible` dispatches the events as fast as possible. The only limit is the time it takes to handle an event.
+- `chunk_size` is the number of bytes in each read chunk. Bytes are grouped for reading to increase performance.
+
+`sepia::make_observable` can be used to create an observable from functors:
+```cpp
+namespace sepia {
+    template <
+        type event_stream_type,
+        typename HandleEvent,
+        typename HandleException,
+        typename MustRestart = decltype(&false_function)>
+    std::unique_ptr<observable<event_stream_type, HandleEvent, HandleException, MustRestart>> make_observable(
+        std::unique_ptr<std::istream> event_stream,
+        HandleEvent handle_event,
+        HandleException handle_exception,
+        MustRestart must_restart = &false_function,
+        dispatch dispatch_events = dispatch::synchronously_but_skip_offset,
+        std::size_t chunk_size = 1 << 10);
+}
+```
