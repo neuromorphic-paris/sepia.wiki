@@ -1,0 +1,1 @@
+`sepia::observable` reads bytes from a stream and dispatches events. 
