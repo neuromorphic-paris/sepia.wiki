@@ -72,7 +72,7 @@ namespace sepia {
 As an example, events from a file can be loaded in memory with the following code:
 ```cpp
 std::vector<sepia::dvs_event> events;
-sepia::join(
+sepia::join_observable<sepia::type::dvs>(
     sepia::filename_to_ifstream("/path/to/dvs.es"),
     [&](sepia::dvs_event dvs_event) {
         events.push_back(dvs_event);
