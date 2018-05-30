@@ -104,6 +104,12 @@ The following exceptions can be given as `std::exception_ptr` to the function `h
   - `coordinates_overflow` (inherits `std::runtime_error`): the given stream contains an event which coordinates overflow the width and height given by the header.
   - `end_of_file` (inherits `std::runtime_error`): the *.es* file end was reached (not thrown if `must_restart` returned `true`).
 
+## write exceptions
+
+The following exception can be throw by `sepia::write` when called as a functor:
+  - `coordinates_overflow`: (inherits `std::runtime_error`): the given event's coordinates overflow the width and height given during construction.
+  - `std::logic_error`: the event's timestamp is smaller than the previous one's.
+
 ## parameter exceptions
 
 The following exception can be thrown by `sepia::parameter::load(const sepia::parameter&)`:
