@@ -7,4 +7,4 @@ namespace sepia {
 }
 ```
 
-- `filename` is the absolute path (or relative path to the current working directory) of the file to open for reading or writing.
+- `path` is the absolute path (or relative path to the current working directory) to crop.
