@@ -1,16 +1,15 @@
 ## Table of contents
 
-1. [File format](#file-foramt) 
-2. [Record an event stream](#record-an-event-stream)
-3. [Play an event stream](#play-an-event-stream)
+1. [file format](#file-format) 
+2. [write](#write)
 
 ---
 
-## File format
+## file format
 
 Sepia uses [Event Stream](https://github.com/neuromorphic-paris/eventStream) files. The different event stream types are represented with the [type](types) enumeration. The objects used to read or write Event Stream files are templated with this enumeration.
 
-## Record an event stream
+## write
 
 To write an Event Stream file, you need to construct a `sepia::write<type>` object, and use it as an event handler. As an example:
 
@@ -52,25 +51,3 @@ sepia::write_to_reference<sepia::type::dvs> write(stream, 320, 240);
 write({1000, 100, 100, true});
 // stream.str() contains the encoded event
 ```
-
-## Play an event stream
-
-`sepia::make_observable<type>` calls its delegate whenever an event is available:
-```cpp
-auto observable = sepia::make_observable<sepia::dvs>(
-    sepia::filename_to_ifstream("/path/to/file"),
-    [](sepia::dvs_event dvs_event) {
-        // do something with dvs_event
-    },
-    [](std::exception_ptr exception) {
-        // do something when the stream is interrupted
-    });
-```
-
-`sepia::make_observable<type>` has three optional parameters: `must_restart`, `dispatch` and `chunk_size`. 
-- `must_restart` is called when the end of the stream is reached, and must return `true` if the stream is to be restarted from the top. It defaults to a function returning `false`. 
-- `dispatch` specifies when the events are dispatched. Since the events' timestamps' time reference is the time the camera was switched on, if the recording started ten seconds after the initial timestamp, then the first event will be dispatched ten seconds after the playback started. Hence, `dispatch` provides three ways to handle time:
-  - `sepia::dispatch::synchronously_but_skip_offset` (the default value) immediately dispatches the first event. The following events will be dispatched in real-time (waiting for the computer's clock).
-  - `sepia::dispatch::synchronously` reads the events in real-time (waiting for the computer's clock). As an example, if the first event's timestamp is `1e6`, the observable will wait for one second before dispatching the first event.
-  - `sepia::dispatch::as_fast_as_possible` dispatches the events as fast as possible. The only limit is the time it takes to handle an event.
-- `chunk_size` sets the number of bytes read with each file access, and defaults to `1024`. The larger this value, the more memory is used. However, very small values tend to decrease performance.
