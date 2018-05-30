@@ -1,6 +1,6 @@
 The following pages contain user guides that are recommended as a starting point to understand the library:
 
-- [[Record and play an event stream]]
+- [[Write an Event Stream]]
 - [[Handle exceptions]]
 
 The following pages contain documentation meant for advanced users looking for specific information:
