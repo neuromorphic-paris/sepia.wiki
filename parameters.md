@@ -1,4 +1,4 @@
-In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp)
 
 Sepia provides several classes to parse and validate JSON parameter files. These classes are organized as follows:
 
