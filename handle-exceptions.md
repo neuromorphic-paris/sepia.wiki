@@ -1,5 +1,3 @@
-## Table of contents
-
 1. [the exceptions' role](#the-exceptions-role)
 2. [file exceptions](#file-exceptions)
 3. [stream readers exceptions](#stream-readers-exceptions)
