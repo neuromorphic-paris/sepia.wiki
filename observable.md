@@ -18,4 +18,11 @@ namespace sepia {
 }
 ```
 
-- 
+
+- `filename` is the target file path (absolute or relative to the compiled executable).
+- The statement `handleEvent(atisEvent)`, where `atisEvent` is a `sepia::AtisEvent`, must be valid.
+- The statement `handleException(exception)`, where `exception` is a `std::exception_ptr`, must be valid.
+- The statement `mustRestart()` must be valid and return a boolean. If this boolean is `true`, the event reader rolls back to the file beginning and starts generating events again. Otherwise, the `sepia::EndOfFile` exception is thrown.
+- `dispatch` specifies when the events are dispatched.
+- `chunkSize` is the number of bytes in each read chunk. Bytes are grouped for reading to increase performance.
+ 
