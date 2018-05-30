@@ -10,7 +10,3 @@ template <typename Iterator>
 std::string join(Iterator begin, Iterator end);
 
 std::string join(std::initializer_list<std::string> components);
-
-header read_header(std::istream& event_stream);
-
-header read_header(std::unique_ptr<std::istream> event_stream);
