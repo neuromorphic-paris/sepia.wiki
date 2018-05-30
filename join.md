@@ -1,4 +1,4 @@
-In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp)
 
 `sepia::join` concatenates several path components:
 ```cpp
