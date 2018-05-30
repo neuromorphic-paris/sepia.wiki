@@ -6,3 +6,5 @@ namespace sepia {
     std::string dirname(const std::string& path);
 }
 ```
+
+- `filename` is the absolute path (or relative path to the current working directory) of the file to open for reading or writing.
