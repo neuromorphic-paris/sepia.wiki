@@ -1,6 +1,6 @@
 The following pages contain user guides for specific tasks:
 
-- [[write an Event Stream]]
+- [[write an Event Stream to a file]]
 - [[handle exceptions]]
 
 The following pages contain documentation meant for advanced users looking for specific information:
