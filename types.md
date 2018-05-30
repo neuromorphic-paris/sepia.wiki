@@ -35,6 +35,7 @@ namespace sepia {
         as_fast_as_possible,
     };
 }
+```
 
 Sepia defines the following event types:
 
