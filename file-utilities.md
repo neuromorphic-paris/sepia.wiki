@@ -28,4 +28,4 @@ namespace sepia {
     std::unique_ptr<std::ofstream> filename_to_ofstream(const std::string& filename);
 }
 ```
-- 
+- `filename` is the absolute path (or relative path to the current working directory) of the file to open for reading or writing.
