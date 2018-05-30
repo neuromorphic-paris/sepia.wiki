@@ -1,3 +1,5 @@
+In header ["../third_party/sepia/source/sepia.hpp"](../blob/master/source/sepia.hpp)
+
 `sepia::specialized_camera` represents a template-specialized generic event-based camera. It implements a thread-safe FIFO, which can be used to isolate the event handling thread and the camera polling thread.
 
 ```cpp
