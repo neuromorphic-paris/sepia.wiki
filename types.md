@@ -141,3 +141,9 @@ namespace sepia {
         bool is_second;
     };
 ```
+
+The event types associated with Event Stream types are actually templates of the `sepia::event` type, in order to generalize several functions. Therefore, the following types are equivalent:
+- `sepia::generic_event` is identical to `sepia::event<sepia::type::generic>`
+- `sepia::dvs_event` is identical to `sepia::event<sepia::type::dvs>`
+- `sepia::atis_event` is identical to `sepia::event<sepia::type::atis>`
+- `sepia::color_event` is identical to `sepia::event<sepia::type::color>`
