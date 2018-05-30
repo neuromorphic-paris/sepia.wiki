@@ -1,11 +1,11 @@
 ## Table of contents
 
-1. [The exceptions' role](#the-exceptions-role)
-2. [Event stream observable exceptions](#event-stream-observable-exceptions)
-  1. [Constructor exceptions](#constructor-exceptions-1)
-  2. [Runtime exceptions](#runtime-exceptions-1)
-3. [Event stream writer exceptions](#event-stream-writer-exceptions)
-4. [Parameter exceptions](#parameter-exceptions)
+1. [the exceptions' role](#the-exceptions-role)
+2. [event stream observable exceptions](#event-stream-observable-exceptions)
+  1. [constructor exceptions](#constructor-exceptions-1)
+  2. [runtime exceptions](#runtime-exceptions-1)
+3. [event stream writer exceptions](#event-stream-writer-exceptions)
+4. [parameter exceptions](#parameter-exceptions)
 
 ---
 
