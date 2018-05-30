@@ -1,4 +1,4 @@
-In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp)
+In header ["../third_party/sepia/source/sepia.hpp"](../blob/master/source/sepia.hpp)
 
 The function `sepia::event_stream_version` returns the Event Stream version supported by Sepia. It has the signature:
 
@@ -8,6 +8,5 @@ namespace sepia {
 }
 ```
 The returned array contains the version's major, minor and patch numbers in that order.
-
 
 
