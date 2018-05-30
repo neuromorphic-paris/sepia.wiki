@@ -1,4 +1,4 @@
-In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp)
+In header ["../third_party/sepia/source/sepia.hpp"](../blob/master/source/sepia.hpp)
 
 The `sepia::header` structure contains the parameters stored in an Event Stream file header:
 ```cpp
