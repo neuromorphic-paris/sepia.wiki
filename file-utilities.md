@@ -21,8 +21,11 @@ namespace sepia {
 - `end` must point after the last path component in the range.
 - `components` lists the elements that must be concatenated.
 
-
-
-std::unique_ptr<std::ofstream> filename_to_ofstream(const std::string& filename);
-
-std::unique_ptr<std::ifstream> filename_to_ifstream(const std::string& filename);
+Several Sepia functions expect a stream as parameter. The functions `sepia::filename_to_ifstream` and `sepia::filename_to_ofstream` can be used to open a file for reading or writing, and check the stream's validity:
+```cpp
+namespace sepia {
+    std::unique_ptr<std::ifstream> filename_to_ifstream(const std::string& filename);
+    std::unique_ptr<std::ofstream> filename_to_ofstream(const std::string& filename);
+}
+```
+- 
