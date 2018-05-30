@@ -1,4 +1,4 @@
-In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp)
 
 `sepia::read_header` checks the header and retrieves meta-information from the given stream.
 
