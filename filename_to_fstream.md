@@ -1,4 +1,4 @@
-In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp)
 
 Several Sepia functions expect a stream as parameter. The functions `sepia::filename_to_ifstream` and `sepia::filename_to_ofstream` can be used to open a file for reading or writing, and check the stream's validity:
 ```cpp
