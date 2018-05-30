@@ -1,4 +1,4 @@
-In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp)
+In header ["../third_party/sepia/source/sepia.hpp"](../blob/master/source/sepia.hpp)
 
 `sepia::observable` reads bytes from a stream and dispatches events. It is specialized for each event type supported by Sepia:
 
