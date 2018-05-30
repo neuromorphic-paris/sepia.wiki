@@ -155,15 +155,15 @@ namespace sepia {
         virtual std::size_t size() const;
 
         /// begin returns an iterator to the beginning of the contained parameters vector.
-        virtual std::vector<std::unique_ptr<Parameter>>::const_iterator begin() const;
+        virtual std::vector<std::unique_ptr<parameter>>::const_iterator begin() const;
 
         /// end returns an iterator to the end of the contained parameters vector.
-        virtual std::vector<std::unique_ptr<Parameter>>::const_iterator end() const;
+        virtual std::vector<std::unique_ptr<parameter>>::const_iterator end() const;
     };
 }
 ```
 
-The following creates a `parameter` that can validate an array of chars. It defaults to an array with two elements (`200` and `201`), and extra elements are validated using the last `char_parameter` (`202`):
+The following creates a `parameter` that can validate an array of chars. It defaults to an array with two elements (`200` and `201`). If an array is loaded, all its elements are validated with the last `sepia::char_parameter` (`202`):
 
 ```cpp
 auto parameter = sepia::make_unique<sepia::array_parameter>(
