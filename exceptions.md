@@ -1,6 +1,6 @@
 In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 
-[[Handle exceptions]] details when, why and how exceptions are thrown. Sepia defines the following exceptions:
+[[handle exceptions]] details when, why and how exceptions are thrown. Sepia defines the following exceptions:
 
 ```cpp
 namespace sepia {
