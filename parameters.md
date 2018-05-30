@@ -19,9 +19,6 @@ Sepia provides several classes to parse and validate JSON parameter files. These
 
 ```cpp
 namespace sepia {
-    /// parameter corresponds to a setting or a group of settings.
-    /// This class is used to validate the JSON parameters file, which is used to set the biases and other camera
-    /// parameters.
     class parameter {
         public:
         parameter() = default;
@@ -109,30 +106,30 @@ namespace sepia {
 
 `keys` must have the value `std::vector<std::string({"first category", "first sub-category", "bias"})`.
 
-## sepia::ObjectParameter
+## sepia::object_parameter
 
-`sepia::ObjectParameter` inherits `sepia::Parameter`, and exposes `begin` and `end` methods for range-based for loops. `sepia::ObjectParameter`'s constructor can be given any even number of arguments, and each pair of arguments must be a key and a unique pointer to a `Parameter` object. 
+`sepia::object_parameter` inherits `sepia::parameter`, and exposes `begin` and `end` methods for range-based for loops. `sepia::object_parameter`'s constructor can be given any even number of arguments, and each pair of arguments must be a key and a unique pointer to a `sepia::parameter` object. 
 
 ```cpp
 namespace sepia {
-    class ObjectParameter : public Parameter {
+    class object_parameter : public parameter {
         public:
-            // the actual definition of the variadic constructor is omitted here.
+        // the actual definition of the variadic constructor is omitted here.
         
-            /// begin returns an iterator to the beginning of the contained parameters map.
-            virtual std::unordered_map<std::string, std::unique_ptr<Parameter>>::const_iterator begin() const;
+        /// begin returns an iterator to the beginning of the contained parameters map.
+        virtual std::unordered_map<std::string, std::unique_ptr<Parameter>>::const_iterator begin() const;
 
-            /// end returns an iterator to the end of the contained parameters map.
-            virtual std::unordered_map<std::string, std::unique_ptr<Parameter>>::const_iterator end() const;
+        /// end returns an iterator to the end of the contained parameters map.
+        virtual std::unordered_map<std::string, std::unique_ptr<Parameter>>::const_iterator end() const;
 }
 ```
 
-The following creates a `Parameter` for JSON validation:
+The following code creates a `parameter` for JSON validation:
 
 ```cpp
-auto parameter = sepia::make_unique<sepia::ObjectParameter>(
-    "name", sepia::make_unique<sepia::StringParameter>(""),
-    "value", sepia::make_unique<sepia::CharParameter>(200)
+auto parameter = sepia::make_unique<sepia::object_parameter>(
+    "name", sepia::make_unique<sepia::string_parameter>(""),
+    "value", sepia::make_unique<sepia::char_parameter>(200)
 );
 ```
 
@@ -144,63 +141,65 @@ It would validate JSON files with a structure such as:
 }
 ```
 
-## sepia::ListParameter
+## sepia::array_parameter
 
-`sepia::ListParameter` inherits `sepia::Parameter`, and exposes `size`, `begin` and `end` methods for element counting and range-based for loops. `sepia::ListParameter`'s constructor must be given at least one argument, and each argument must be a unique pointer to a `Parameter` object. The last argument is used as a template to parse and validate the elements from a JSON list. The previous arguments are default values.
+`sepia::array_parameter` inherits `sepia::parameter`, and exposes `size`, `begin` and `end` methods for element counting and range-based for loops. `sepia::array_parameter`'s constructor must be given at least one argument, and each argument must be a unique pointer to a `parameter` object. The last argument is used as a template to parse and validate the elements from a JSON list. The previous arguments are default values.
 
 ```cpp
 namespace sepia {
-    class ListParameter : public Parameter {
+    class array_parameter : public parameter {
         public:  
-            // the actual definition of the variadic constructor is omitted here.
+        // the actual definition of the variadic constructor is omitted here.
 
-            /// size returns the list number of elements
-            virtual std::size_t size() const;
+        /// size returns the list number of elements
+        virtual std::size_t size() const;
 
-            /// begin returns an iterator to the beginning of the contained parameters vector.
-            virtual std::vector<std::unique_ptr<Parameter>>::const_iterator begin() const;
+        /// begin returns an iterator to the beginning of the contained parameters vector.
+        virtual std::vector<std::unique_ptr<Parameter>>::const_iterator begin() const;
 
-            /// end returns an iterator to the end of the contained parameters vector.
-            virtual std::vector<std::unique_ptr<Parameter>>::const_iterator end() const;
+        /// end returns an iterator to the end of the contained parameters vector.
+        virtual std::vector<std::unique_ptr<Parameter>>::const_iterator end() const;
     };
 }
 ```
 
-The following creates a `Parameter` that can validate a list of chars. It defaults to a list with two elements (`200` and `201`):
+The following creates a `parameter` that can validate an array of chars. It defaults to an array with two elements (`200` and `201`), and extra elements are validated using the last `char_parameter` (`202`):
 
 ```cpp
-auto parameter = sepia::make_unique<sepia::ListParameter>(
-   sepia::make_unique<sepia::CharParameter>(200),
-   sepia::make_unique<sepia::CharParameter>(201), 
-   sepia::make_unique<sepia::CharParameter>(202)
+auto parameter = sepia::make_unique<sepia::array_parameter>(
+   sepia::make_unique<sepia::char_parameter>(200),
+   sepia::make_unique<sepia::char_parameter>(201), 
+   sepia::make_unique<sepia::char_parameter>(202)
 );
 ```
 
-## sepia::BooleanParameter
+`array_parameter` does not constrain the number of elements in the array, only their type.
 
-`sepia::BooleanParameter` is a boolean parameter with a default value.
+## sepia::boolean_parameter
+
+`sepia::boolean_parameter` is a boolean parameter with a default value.
 
 ```cpp
 namespace sepia {
-    class BooleanParameter : public Parameter {
+    class boolean_parameter : public parameter {
         public:
-            BooleanParameter(const bool& value);
+        boolean_parameter(bool value);
     };
 }
 ```
 
-- `value` is the default value.
+- `value` is the default value for the parameter.
 
 
-## sepia::NumberParameter
+## sepia::number_parameter
 
-`sepia::NumberParameter` represents a number parameter with a minimum and maximum value.
+`sepia::number_parameter` represents a number parameter with a minimum and maximum value.
 
 ```cpp
 namespace sepia {
-    class NumberParameter : public Parameter {
+    class number_parameter : public parameter {
         public:
-            NumberParameter(const double& value, const double& minimum, const double& maximum, const bool& isInteger);
+        number_parameter(double value, double minimum, double maximum, bool is_integer);
     };
 }
 ```
@@ -208,37 +207,37 @@ namespace sepia {
 - `value` is the default value.
 - `minimum` is the smallest valid value. `load` will throw if a smaller value is given. The default value is checked as well.
 - `maximum` is larger than the largest valid value. `load` will throw if a larger or equal value is given. The default value is checked as well.
-- `isInteger` determines wether the value must be an integer.
+- `is_integer` determines wether the value must be an integer.
 
-## sepia::CharParameter
+## sepia::char_parameter
 
-`sepia::CharParameter` is a specialised `sepia::NumberParameter` with `0` as `minimum`, `256` as `maximum` and `true` as `isInteger`.
+`sepia::char_parameter` is a specialised `sepia::number_parameter` with `0` as `minimum`, `256` as `maximum` and `true` as `is_integer`.
 
 ```cpp
 namespace sepia {
-    class CharParameter : public NumberParameter {
+    class char_parameter : public number_parameter {
         public:
-            CharParameter(const double& value);
+        char_parameter(double value);
     };
 }
 ```
 
-- `value` is the default value.
+- `value` is the default value for the parameter.
 
-## sepia::StringParameter
+## sepia::string_parameter
 
-`sepia::StringParameter` validates a JSON string.
+`sepia::string_parameter` validates a JSON string.
 
 ```cpp
 namespace sepia {
-    class StringParameter : public Parameter {
+    class string_parameter : public parameter {
         public:
-            StringParameter(const std::string& value);
+        string_parameter(const std::string& value);
     };
 }
 ```
 
-- `value` is the default value.
+- `value` is the default value for the parameter.
 
 ## sepia::EnumParameter
 
@@ -246,40 +245,39 @@ namespace sepia {
 
 ```cpp
 namespace sepia {
-    class EnumParameter : public StringParameter {
+    class enum_parameter : public string_parameter {
         public:
-            EnumParameter(const std::string& value, const std::unordered_set<std::string>& availableValues);
+        enum_parameter(const std::string& value, const std::unordered_set<std::string>& available_values);
     };
 }
 ```
 
 - `value` is the default value.
-- `availableValue` is a set of acceptable values. `load` will throw if the given value is not in this set. The default value is checked as well.
+- `available_values` is a set of acceptable values. `load` will throw if the given value is not in this set. The default value is checked as well.
 
-## sepia::UnvalidatedParameter
+## sepia::unvalidated_parameter
 
-`sepia::UnvalidatedParameter` holds either a string or a unique pointer to a `Parameter`. The string is read from a file.
-
+`sepia::unvalidated_parameter` holds either a JSON stream or a unique pointer to a `parameter`.
 ```cpp
 namespace sepia {
-    class UnvalidatedParameter {
+    class unvalidated_parameter {
         public:
-            UnvalidatedParameter(const std::string& jsonFilename);
-            UnvalidatedParameter(std::unique_ptr<Parameter> parameter);
+        unvalidated_parameter(std::unique_ptr<std::istream> json_stream);
+        unvalidated_parameter(std::unique_ptr<parameter> parameter);
 
-            /// isString returns true if the object was constructed as a string.
-            virtual bool isString() const;
+        /// is_json_stream returns true if the object was constructed as a stream.
+        virtual bool is_json_stream() const
 
-            /// jsonData returns the json data inside the given filename.
-            /// An error is thrown if the object was constructed with a parameter.
-            virtual const std::string& jsonData() const;
+        /// to_json_stream returns the provided json_stream.
+        /// An error is thrown if the object was constructed with a parameter.
+        virtual std::istream& to_json_stream();
 
-            /// parameter returns the provided parameter.
-            /// An error is thrown if the object was consrtructed with a string.
-            virtual const Parameter& parameter() const;
+        /// to_parameter returns the provided parameter.
+        /// An error is thrown if the object was constructed with a stream.
+        virtual const parameter& to_parameter() const;
     };
 }
 ```
 
-- `jsonFilename` is the path of the JSON file to be read.
+- `json_stream` contains the JSON data to be parsed and validated.
 - `parameter` is the parameter subset to be held.
