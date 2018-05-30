@@ -45,3 +45,16 @@ namespace sepia {
         std::size_t chunk_size = 1 << 10);
 }
 ```
+
+As an example, to create an DVS observable from file "/path/to/dvs.es", one can write:
+```cpp
+auto observable = sepia::make_observable<sepia::type::dvs>(
+    sepia::filename_to_ifstream("/path/to/dvs.es"),
+    [](sepia::dvs_event dvs_event) {
+        // handle DVS event when they happen
+    },
+    [](std::exception_ptr exception) {
+        // handle exceptions
+    }
+);
+```
