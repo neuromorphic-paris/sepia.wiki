@@ -239,9 +239,9 @@ namespace sepia {
 
 - `value` is the default value for the parameter.
 
-## sepia::EnumParameter
+## sepia::enum_parameter
 
-`sepia::EnumParameter` checks wether a JSON string is within a set of values.
+`sepia::enum_parameter` checks wether a JSON string is within a set of values.
 
 ```cpp
 namespace sepia {
