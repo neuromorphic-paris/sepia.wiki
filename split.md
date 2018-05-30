@@ -1,4 +1,4 @@
-In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
+In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp)
 
 `sepia::split` separates a stream of DVS or ATIS events into two streams of specialized events. The function has the following signature:
 
