@@ -3,7 +3,6 @@ In header [&lt;sepia.hpp&gt;](../blob/master/source/sepia.hpp).
 The different Event Stream types are represented by the `sepia::type` enumeration, defined as:
 ```cpp
 namespace sepia {
-    /// type associates an Event Stream type name with its byte.
     enum class type : uint8_t {
         generic = 0,
         dvs = 1,
@@ -12,6 +11,7 @@ namespace sepia {
     };
 }
 ```
+The value associated with each type is the Event Stream type code.
 
 The `sepia::header` structure contains the parameters stored in an Event Stream file header:
 ```cpp
@@ -143,4 +143,3 @@ namespace sepia {
         bool is_second;
     };
 ```
-
