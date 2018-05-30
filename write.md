@@ -17,7 +17,7 @@ namespace sepia {
 
 - `event_stream` is the byte stream to write to.
 - `width` is used to specify the width in the Event Stream header. It is ignored if `event_stream_type` is `sepia::type::generic`.
-- `height` is used to specify the width in the Event Stream header. It is ignored if `event_stream_type` is `sepia::type::generic`.
+- `height` is used to specify the height in the Event Stream header. It is ignored if `event_stream_type` is `sepia::type::generic`.
 - `event` is the next event to encode in the byte stream.
 
 `sepia::write` calls `sepia::write_to_reference` internally. The latter can be called directly to keep ownership of the stream. It has the following signature:
