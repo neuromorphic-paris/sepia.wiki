@@ -16,7 +16,6 @@ The value associated with each type is the Event Stream type code.
 The `sepia::header` structure contains the parameters stored in an Event Stream file header:
 ```cpp
 namespace sepia {
-    /// header bundles an event stream's header parameters.
     struct header {
         std::array<uint8_t, 3> version;
         type event_stream_type;
@@ -28,7 +27,6 @@ namespace sepia {
 The `sepia::dispatch` enumeration defines when events are dispatched by an observable. See [[observable]] for details.
 ```cpp
 namespace sepia {
-    /// dispatch specifies when the events are dispatched by an observable.
     enum class dispatch {
         synchronously_but_skip_offset,
         synchronously,
