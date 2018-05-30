@@ -55,6 +55,29 @@ auto observable = sepia::make_observable<sepia::type::dvs>(
     },
     [](std::exception_ptr exception) {
         // handle exceptions
-    }
-);
+    });
 ```
+
+The observable reads and dispatches events using a dedicated thread. `sepia::make_observable` returns almost immediately. To block until the end of the stream is reached, one can use the `sepia::join_observable` function:
+```cpp
+namespace sepia {
+    template <type event_stream_type, typename HandleEvent>
+    void join_observable(
+        std::unique_ptr<std::istream> event_stream,
+        HandleEvent handle_event,
+        std::size_t chunk_size = 1 << 10);
+}
+```
+
+As an example, events from a file can be loaded in memory with the following code:
+```cpp
+std::vector<sepia::dvs_event> events;
+sepia::join(
+    sepia::filename_to_ifstream("/path/to/dvs.es"),
+    [&](sepia::dvs_event dvs_event) {
+        events.push_back(dvs_event);
+    });
+// events is now filled with the events from /path/to/dvs.es
+```
+
+
