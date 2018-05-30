@@ -1,5 +1,3 @@
-## Table of contents
-
 1. [file format](#file-format) 
 2. [write](#write)
 
