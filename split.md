@@ -27,8 +27,8 @@ namespace sepia {
 }
 ```
 
-- The statement `handle_increase_event(simple_event)`, where `simple_event` is a `sepia::simple_event` object, must be valid.
-- The statement `handle_decrease_event(simple_event)`, where `simple_event` is a `sepia::simple_event` object, must be valid.
+- The expression `handle_increase_event(simple_event)`, where `simple_event` is a `sepia::simple_event` object, must be valid.
+- The expression `handle_decrease_event(simple_event)`, where `simple_event` is a `sepia::simple_event` object, must be valid.
 
 It is possible to create a `sepia::split<sepia::type::dvs>` from functors with `sepia::make_split<sepia::type::dvs>`:
 
@@ -59,8 +59,8 @@ namespace sepia {
 }
 ```
 
-- The statement `handle_dvs_event(dvs_event)`, where `dvs_event` is a `sepia::dvs_event` object, must be valid.
-- The statement `handle_threshold_crossing(threshold_crossing)`, where `threshold_crossing` is a `sepia::threshold_crossing` object, must be valid.
+- The expression `handle_dvs_event(dvs_event)`, where `dvs_event` is a `sepia::dvs_event` object, must be valid.
+- The expression `handle_threshold_crossing(threshold_crossing)`, where `threshold_crossing` is a `sepia::threshold_crossing` object, must be valid.
 
 It is possible to create a `sepia::split<sepia::type::atis>` from functors with `sepia::make_split<sepia::type::atis>`:
 
