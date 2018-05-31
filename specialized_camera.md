@@ -20,7 +20,7 @@ namespace sepia {
 }
 ```
 
-- The expression `handle_event(event)`, where `event` is a `Event` object, must be valid.
+- The expression `handle_event(event)`, where `event` is an `Event` object, must be valid.
 - The expression `handle_exception(exception)`, where `exception` is a `std::exception_ptr` object, must be valid.
 - `fifo_size` is the maximum number of events in the thread-safe FIFO. If `push` is called while the FIFO is full, `false` is returned.
 - `sleep_duration` is the time the event handling thread spends waiting after trying to read from an empty FIFO.
