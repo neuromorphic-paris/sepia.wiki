@@ -19,9 +19,9 @@ namespace sepia {
 ```
 
 - `event_stream` is a stream containing the raw bytes to decode. The function `sepia::filename_to_ifstream` can be used to create such a stream from a path.
-- the statement `handle_event(event)`, where `event` is a `sepia::event<event_stream_type>` object, must be valid.
-- the statement `handle_exception(exception)`, where `exception` is a `std::exception_ptr` object, must be valid.
-- the statement `must_restart()` must be valid and return a boolean. If this boolean is `true`, the event reader rolls back to the file beginning and starts generating events again. Otherwise, the `sepia::end_of_file` exception is passed to `handle_exception` as a `std::exception_ptr`.
+- the expression `handle_event(event)`, where `event` is a `sepia::event<event_stream_type>` object, must be valid.
+- the expression `handle_exception(exception)`, where `exception` is a `std::exception_ptr` object, must be valid.
+- the expression `must_restart()` must be valid and return a boolean. If this boolean is `true`, the event reader rolls back to the file beginning and starts generating events again. Otherwise, the `sepia::end_of_file` exception is passed to `handle_exception` as a `std::exception_ptr`.
 - `dispatch` specifies when the events are dispatched. It selects one of three ways to handle time:
   - `sepia::dispatch::synchronously_but_skip_offset` immediately dispatches the first event in the steam. The following events will be dispatched in real-time (waiting for the computer's clock) relatively to the first event.
   - `sepia::dispatch::synchronously` reads the events in real-time (waiting for the computer's clock). As an example, if the first event's timestamp is `1e6`, the observable will wait for one second before dispatching the first event.
