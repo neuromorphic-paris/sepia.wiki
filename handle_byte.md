@@ -5,8 +5,9 @@ In header ["../third_party/sepia/source/sepia.hpp"](../blob/master/source/sepia.
 namespace sepia {
     template <type event_stream_type>
     class handle_byte {
-        handle_byte();
-     
+        handle_byte(uint16_t width, uint16_t height);
+        handle_byte(); // only available if event_stream_type is type::generic     
+
         /// operator() handles a byte.
         virtual bool operator()(uint8_t byte, event<event_stream_type>& event);
 
