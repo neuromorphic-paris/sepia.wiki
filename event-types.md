@@ -4,7 +4,6 @@ Sepia defines the following event types:
 
 ```cpp
 namespace sepia {
-
     /// generic_event represents the parameters of a generic event.
     struct generic_event {
         /// t represents the event's timestamp.
