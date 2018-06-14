@@ -25,3 +25,4 @@ The following pages contain documentation meant for advanced users looking for s
 - [[capture_exception]]
 - [[parameters]]
 - [[specialized_camera]]
+- [[SEPIA_DIRNAME]]
