@@ -7,4 +7,4 @@ The preprocessor symbol `SEPIA_COMPILER_WORKING_DIRECTORY` used by `SEPIA_DIRNAM
 defines {'SEPIA_COMPILER_WORKING_DIRECTORY="' .. project().location .. '"'}
 ```
 
-The `SEPIA_DIRNAME` macro uses the `SEPIA_TOSTRING` and `SEPIA_STRINGIFY` macros, which convert a string from a symbol.
+The `SEPIA_DIRNAME` macro uses the `SEPIA_TOSTRING` and `SEPIA_STRINGIFY` macros, which convert a symbol's value to a string.
