@@ -8,3 +8,5 @@ defines {'SEPIA_COMPILER_WORKING_DIRECTORY="' .. project().location .. '"'}
 ```
 
 The `SEPIA_DIRNAME` macro uses the `SEPIA_TOSTRING` and `SEPIA_STRINGIFY` macros, which convert a symbol's value to a string.
+
+The three macros `SEPIA_DIRNAME`, `SEPIA_TOSTRING` and `SEPIA_STRINGIFY` are only available if `SEPIA_COMPILER_WORKING_DIRECTORY` is defined.
