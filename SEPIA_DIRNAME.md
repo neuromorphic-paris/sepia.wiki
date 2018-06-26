@@ -7,6 +7,6 @@ The preprocessor symbol `SEPIA_COMPILER_WORKING_DIRECTORY` used by `SEPIA_DIRNAM
 defines {'SEPIA_COMPILER_WORKING_DIRECTORY="' .. project().location .. '"'}
 ```
 
-The `SEPIA_DIRNAME` macro uses the `SEPIA_TOSTRING` and `SEPIA_STRINGIFY` macros, which convert a symbol's value to a string.
+The Sepia header also defines the `SEPIA_TOSTRING` and `SEPIA_STRINGIFY` macros under non-Windows platforms, and the function `SEPIA_TRANSLATE` under Windows. These definitions are used by `SEPIA_DIRNAME`, but should not be used elsewhere since they are platform-dependent.
 
-The three macros `SEPIA_DIRNAME`, `SEPIA_TOSTRING` and `SEPIA_STRINGIFY` are only available if `SEPIA_COMPILER_WORKING_DIRECTORY` is defined.
+`SEPIA_DIRNAME`, `SEPIA_TOSTRING`, `SEPIA_STRINGIFY` and `SEPIA_TRANSLATE` are not defined if  `SEPIA_COMPILER_WORKING_DIRECTORY` is not defined.
