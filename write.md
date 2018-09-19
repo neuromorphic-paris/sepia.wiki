@@ -6,7 +6,8 @@ namespace sepia {
     template <type event_stream_type>
     class write {
         public:
-        write(std::unique_ptr<std::ostream> event_stream, uint16_t width, uint16_t height);
+        write(std::unique_ptr<std::ostream> event_stream, uint16_t width, uint16_t height); // width and height are ignored 
+                                                                                            // if event_stream_type is type::generic
         write(std::unique_ptr<std::ostream> event_stream); // only available if event_stream_type is type::generic
 
         /// operator() handles an event.
@@ -27,8 +28,9 @@ namespace sepia {
     template <type event_stream_type>
     class write_to_reference<type::generic> {
         public:
-        write(std::ostream& event_stream, uint16_t width, uint16_t height);
-        write(std::ostream& event_stream); // only available if event_stream_type is type::generic
+        write_to_reference(std::ostream& event_stream, uint16_t width, uint16_t height); // width and height are ignored 
+                                                                                         // if event_stream_type is type::generic
+        write_to_reference(std::ostream& event_stream); // only available if event_stream_type is type::generic
 
         /// operator() handles an event.
         virtual void operator()(event<event_stream_type> event);
